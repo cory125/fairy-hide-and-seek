@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Fairy hide and seek</title>
-<meta name="description" content="A gentle tap-to-find hide and seek game with fairies and magical creatures, for young children.">
+<meta name="description" content="A gentle tap-to-find hide and seek game with fairies and magical creatures. Hide them in your own photos or design your own fairy.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fairies">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -33,27 +33,31 @@ h1{margin:0;font-weight:800;font-size:clamp(38px,11cqw,68px);line-height:1;text-
 #hero div{height:min(100%,44cqw,300px);aspect-ratio:1;margin:0 -3%;animation:bob 2.4s ease-in-out infinite alternate}
 #hero div:nth-child(2){height:min(100%,62cqw,400px);z-index:1;animation-delay:-1.2s}
 @keyframes bob{to{transform:translateY(-9px) rotate(2deg)}}
-#modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,560px)}
-#modes button{background:var(--card);border-radius:30px;padding:10px 8px 14px;box-shadow:0 8px 0 #0b4a3f66;font-size:clamp(21px,6cqw,28px);font-weight:800;line-height:1.1}
+#modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,560px)}
+#modes button{background:var(--card);border-radius:26px;padding:8px 6px 10px;box-shadow:0 6px 0 #0b4a3f66;font-size:clamp(19px,5.3cqw,24px);font-weight:800;line-height:1.1}
 #modes button:active,.big:active{transform:translateY(5px)}
-#modes i{display:block;height:min(24cqw,15cqh,130px);margin-bottom:6px}
-#modes small{display:block;font-size:15px;font-weight:600;margin-top:4px}
+#modes i{display:block;height:min(18cqw,9.5cqh,100px);margin-bottom:5px}
+#modes small{display:block;font-size:14px;font-weight:600;margin-top:3px}
+@container (min-aspect-ratio:1/1){#modes{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,840px)}h1 br{display:none}}
 .big{background:var(--pink);color:#fff;font-weight:800;font-size:22px;border-radius:99px;padding:14px 28px 11px;min-height:54px;box-shadow:0 6px 0 #a81f56}
 #bookBtn{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #b98200}
 </style>
 <main id="stage" data-p="0">
 <div id="sky"></div><div id="land"></div><div id="flies"></div>
 <section id="home">
-<h1>Fairy hide<br>and seek</h1>
+<h1>Fairy hide <br>and seek</h1>
 <div id="hero"></div>
 <div id="modes">
 <button id="easy"><i></i>Peekaboo<small>Easy, age 3</small></button>
 <button id="hard"><i></i>Magic hunt<small>Tricky, age 6</small></button>
+<button id="toPhoto"><i></i>Photo magic<small>Hide in your photo</small></button>
+<button id="toMaker"><i></i>Make a fairy<small>Design your own</small></button>
 </div>
 <button id="bookBtn" class="big">My fairy book</button>
 </section>
 <style>
 #hud{position:absolute;inset:0 0 auto;z-index:40;padding:10px 12px;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:start;pointer-events:none}
+#hud>div:last-child{display:grid;gap:10px}
 #hud button{width:52px;height:52px;border-radius:50%;background:var(--card);padding:13px;box-shadow:0 4px 0 #0b3c4655;pointer-events:auto}
 #mid{justify-self:center;background:var(--card);border-radius:26px;padding:7px 14px;box-shadow:0 4px 0 #0b3c4655;max-width:100%}
 #tray{display:flex;justify-content:center;gap:4px}
@@ -77,7 +81,7 @@ h1{margin:0;font-weight:800;font-size:clamp(38px,11cqw,68px);line-height:1;text-
 @keyframes shake{20%{transform:rotate(-7deg)}50%{transform:rotate(6deg) scale(1.05)}75%{transform:rotate(-4deg)}}
 .star{position:absolute;z-index:70;width:22px;height:22px;margin:-11px;pointer-events:none;animation:burst .8s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.2);opacity:0}}
-#hello,#party,#book{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 16px;text-align:center}
+#hello,#party,#book,#photo,#maker{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 16px;text-align:center}
 #hello{background:#0b3c4699;color:#fff;font-weight:800;font-size:clamp(32px,9cqw,54px);line-height:1.05}
 #hello div{width:min(74cqw,52cqh);aspect-ratio:1;animation:pop .5s cubic-bezier(.3,1.7,.6,1)}
 @keyframes pop{from{transform:scale(.2) rotate(-20deg)}}
@@ -88,7 +92,40 @@ h2{margin:0;font-size:clamp(34px,9.5cqw,56px);font-weight:800;line-height:1.05}
 #gang div:nth-child(even){animation-delay:-.5s}
 #party .big{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #b98200;font-size:28px;padding:18px 40px 14px}
 #party .plain{min-height:48px;padding:8px 20px;font-size:19px}
-#book{background:#ffe9a8;justify-content:flex-start;overflow-y:auto;user-select:none}
+#book,#photo,#maker{background:#ffe9a8;justify-content:flex-start;overflow-y:auto}
+#photo{background:#8fe0d6}#maker{background:#ffc4d8}
+#frame{position:absolute;left:50%;top:calc(138px + (100cqh - 156px)/2);transform:translate(-50%,-50%);width:min(100cqw - 24px,(100cqh - 156px)*var(--r));aspect-ratio:var(--r);background:#fff;box-shadow:0 0 0 7px #fffdf4,0 10px 0 7px #0b3c4655;border-radius:6px}
+#frame>img{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;pointer-events:none}
+.pspot{position:absolute;aspect-ratio:1}
+.pspot .pw{position:absolute;inset:0;clip-path:inset(-60% -40% 36% -40%);pointer-events:none}
+.pspot .pw svg{filter:brightness(var(--b))}
+.pspot.easy .pw svg{animation:peek 1.5s ease-in-out infinite alternate}
+.pspot .tuft{position:absolute;left:5%;top:46%;width:90%;height:30%;pointer-events:none}
+.pspot.out{pointer-events:none}.pspot.out .pw{clip-path:none;animation:pop .5s}.pspot.out .pw svg{filter:none}.pspot.out .tuft{display:none}
+.pspot.hint .pw{animation:shake .6s infinite}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+label.big{display:flex;align-items:center;cursor:pointer;position:relative}
+label.big input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}
+label.big:focus-within{outline:4px solid #fff;outline-offset:3px}
+.sun{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #b98200}
+.pick{display:flex;background:#fffdf4;border-radius:99px;padding:5px}
+.pick button{min-height:46px;padding:6px 24px 3px;border-radius:99px;font-size:19px}
+.pick [aria-pressed=true]{background:#0f6d7c;color:#fff}
+#album{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;width:min(100%,620px)}
+#album button{aspect-ratio:1;border:5px solid #fffdf4;border-radius:14px;overflow:hidden;box-shadow:0 4px 0 #0b3c4644}
+#album img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#photo p{margin:0;max-width:34em}
+.plain{min-height:46px;padding:6px 18px;font-size:17px;text-decoration:underline}
+#shot{max-width:min(100%,640px);max-height:50cqh;border:7px solid #fffdf4;border-radius:10px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#look{height:min(60cqw,28cqh);width:100%;flex:none;position:sticky;top:-20px;z-index:2;background:#ffc4d8;padding:6px 0}
+#party{overflow-y:auto;gap:12px}#party>*{flex:none}#book .big,#photo .big,#maker .big{flex:none}
+#opts{display:grid;gap:10px;width:min(100%,460px)}
+#opts div{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;text-align:left}
+#opts p{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+#opts button{width:44px;height:44px;border-radius:50%;border:4px solid #fff;font-weight:800;box-shadow:0 2px 0 #0b3c4644;background:var(--card)}
+#opts button svg{padding:3px}
+#opts [aria-pressed=true]{outline:4px solid var(--ink)}
+#nm{font:inherit;font-weight:800;font-size:20px;text-align:center;border:0;border-radius:99px;padding:13px 18px 9px;width:min(100%,300px);background:var(--card);color:var(--ink)}
 #pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;width:min(100%,760px)}
 #pages button{background:var(--card);border-radius:24px;padding:10px 8px;font-size:17px;box-shadow:0 4px 0 #d9b04a}
 #pages i{display:block;aspect-ratio:1;max-width:130px;margin:0 auto 4px}
@@ -98,10 +135,20 @@ h2{margin:0;font-size:clamp(34px,9.5cqw,56px);font-weight:800;line-height:1.05}
 <div id="hud" hidden>
 <button id="back" aria-label="Go to start"><svg viewBox="0 0 24 24"><path d="M2 12 12 3l10 9h-3v9h-5v-6h-4v6H5v-9z" fill="#ff4f8b"/></svg></button>
 <div id="mid"><div id="ask"></div><div id="tray"></div></div>
-<button id="snd" aria-label="Sound on or off"></button>
+<div><button id="snd" aria-label="Sound on or off"></button><button id="wand" aria-label="Magic wand hint"><svg viewBox="0 0 24 24"><path d="M3 21 13 11" stroke="#123c46" stroke-width="3.500" stroke-linecap="round"/><path d="M16 1l2 4.500 5 .5-3.800 3.300 1.200 4.900L16 11.700l-4.400 2.500 1.200-4.900L9 6l5-.5z" fill="#ffb400"/></svg></button></div>
 </div>
 <section id="hello" hidden></section>
-<section id="party" hidden><h2>You found them all!</h2><div id="gang"></div><button id="next" class="big">Play again</button><button id="stop" class="plain">All done</button></section>
+<section id="party" hidden><h2>You found them all!</h2><div id="gang"></div><img id="shot" alt="Your photo with the magical friends in it" hidden><div id="hold" hidden>Press and hold the picture to save it</div><button id="next" class="big">Play again</button><button id="again" class="plain" hidden>Try another photo</button><button id="stop" class="plain">All done</button></section>
+<section id="photo" hidden><h2>Photo magic</h2>
+<div class="pick" id="lvl"><button data-l="easy" aria-pressed="true">Easy</button><button data-l="hard" aria-pressed="false">Tricky</button></div>
+<div class="row"><label class="big">Take a photo<input id="cam" type="file" accept="image/*" capture="environment"></label>
+<label class="big sun">Choose a photo<input id="pic" type="file" accept="image/*"></label></div>
+<p id="msg" role="status">Snap the garden, the lounge or a pile of toys. Magical friends will hide in it!</p>
+<div id="album"></div>
+<p>Photos stay on this device. They are never sent anywhere.</p>
+<button id="wipe" class="plain" hidden>Clear my photos</button><button id="photoBack" class="big">Back</button></section>
+<section id="maker" hidden><h2>Make a fairy</h2><div id="look"></div><input id="nm" maxlength="16" placeholder="Fairy's name" aria-label="Fairy's name" autocomplete="off"><div id="opts"></div>
+<div class="row"><button id="keep" class="big">Save my fairy</button><button id="mix" class="big sun">Surprise me</button></div><div class="row"><button id="drop" class="plain">Remove this fairy</button><button id="makerBack" class="plain">Back</button></div></section>
 <section id="book" hidden><h2>My fairy book</h2><div id="pages"></div><button id="shut" class="big">Back</button></section>
 </main>
 <script>
@@ -132,6 +179,20 @@ const beasts=[
 ['Toadstool pixie',E(100,150,40,44,'#fff0d6')+L('M66 148l-20 14M134 148l20 14','#fff0d6',11)+E(82,192,14,8,'#c23a3a')+E(118,192,14,8,'#c23a3a')+E(100,108,44,38,'#fff0d6')+P('M22 84C22 38 58 10 100 10s78 28 78 74q-78 26-156 0z','#f0463f')+P('M120 13c36 8 58 36 58 71q-20 7-42 10 6-46-16-81z','#cf2f38')+E(66,52,15,12,'#fff',-20)+E(108,34,14,10,'#fff')+E(144,64,13,12,'#fff',20)+E(98,74,11,8,'#fff')+face(116,18)],
 ['Firebird',[-1,1].map(k=>P(`M${100+k*30} 130q${k*50}-36 ${k*66}-6 ${k*-12} 2-${k>0?12:-12} 12 ${k*4} 8-${k>0?14:-14} 14 0 12-${k>0?36:-36} 14z`,'#ff5a3c')).join('')+P('M100 170l-26 28 14-2 12 4 12-4 14 2z','#ffd23f')+E(100,136,42,46,'#ff8a2b')+E(100,148,26,30,'#ffd873')+P('M78 52q-14-26 4-44 2 16 12 20 0-20 12-28 2 18 8 26 8-4 12-14 8 22-6 42z','#ff4a3c')+C(100,84,43,'#ff8a2b')+face(82,20,'#ffd23f')+P('M86 92h28l-14 17z','#ffd23f')+P('M100 92h14l-14 17z','#eda71c')]
 ].map(([name,art])=>({name,svg:S(art)}));
+/* fairies the children design themselves, added after the built-in ones */
+const BASE=beasts.length,esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const kit={
+Skin:['#ffe3cf','#f6c9a0','#d99a6c','#a9683f','#6f4229'],
+Hair:['#ffd45e','#ff8a3d','#c8452f','#6b3b22','#2a1c22','#ff6fb0','#3aa7d8'],
+Dress:[['#ff6fa3','#ee4f88'],['#ffd23f','#f5b51f'],['#5bb8e8','#3a98d0'],['#5fcf8a','#3fb06d'],['#b18cf0','#9670dd'],['#ff7a55','#e85c38']],
+Wings:[['#ffc3dc','#fff'],['#b9ee9a','#f1ffd9'],['#a6e6f2','#fff'],['#ffe48a','#fffbe0'],['#dcc8ff','#fff']],
+Crown:[flower(66,44,9,'#fff')+flower(100,32,11,'#ff4f8b')+flower(134,44,9,'#fff'),L('M62 46Q100 22 138 46','#ffd23f',5)+star(100,28,1.300,'#ffd23f'),P('M70 44l-4-30 18 14 16-20 16 20 18-14-4 30q-30-14-60 0z','#ffd23f')+C(100,30,5,'#ff4f8b'),E(82,33,17,8,'#4fb650',20)+E(118,33,17,8,'#4fb650',-20)+flower(100,33,9,'#ff8a4a')],
+Style:['long','buns','plaits']};
+const hairX=[()=>'',h=>C(48,60,20,h)+C(152,60,20,h),h=>[40,160].map(x=>C(x,104,13,h)+C(x-(x<99?3:-3),126,11,h)+C(x-(x<99?4:-4),144,8,h)).join('')];
+const draw=o=>{const sk=kit.Skin[o.Skin],h=kit.Hair[o.Hair];return S(girl(sk,h,dress(...kit.Dress[o.Dress],sk)+hairX[o.Style](h),wings(...kit.Wings[o.Wings]),kit.Crown[o.Crown]))};
+let mine=[];
+try{const m=JSON.parse(localStorage.getItem('fairymine'));if(Array.isArray(m))mine=m.filter(o=>o&&Object.keys(kit).every(k=>kit[k][o[k]]))}catch{}
+const join=()=>{beasts.length=BASE;for(const o of mine)beasts.push({name:o.name||'My fairy',svg:draw(o),own:true})};join();
 
 const blob=(a,b,c)=>[[48,142,34],[80,122,34],[122,122,34],[154,142,34],[100,138,46]].map(q=>C(...q,a)).join('')+P('M14 150q86 34 172 0v22q0 18-18 18H32q-18 0-18-18z',a)+[[66,118,18],[112,112,20],[44,140,14],[146,136,15]].map(q=>C(...q,b)).join('')+P('M14 160q86 34 172 0v12q0 18-18 18H32q-18 0-18-18z',c);
 const sh=E(100,188,88,10,'#06343c',0,.22);
@@ -161,25 +222,25 @@ const chime=()=>[0,2,4,7].forEach((k,i)=>note(scale[k],i*.09));
 const say=t=>{try{if(!on)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;u.pitch=1.25;u.lang='en-AU';speechSynthesis.speak(u)}catch{}};
 
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let mode='',place=0,cast=[],spots=[],aim=null,busy=false,last=0,timers=[],book=[];
-try{const b=JSON.parse(localStorage.getItem('fairybook'));if(Array.isArray(b))book=b.filter(i=>beasts[i])}catch{}
+let pic=null,lvl='easy',mode='',place=0,cast=[],spots=[],aim=null,busy=false,last=0,timers=[],book=[];
+try{const b=JSON.parse(localStorage.getItem('fairybook'));if(Array.isArray(b))book=b.filter(i=>i<BASE)}catch{}
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
-const the=b=>'the '+b.name.toLowerCase();
+const the=b=>b.own?b.name:'the '+b.name.toLowerCase();
 
 const paint=()=>{stage.dataset.p=place;$('sky').innerHTML=S(places[place].sky,'0 0 1000 400','preserveAspectRatio="xMidYMax slice"')};
 const sparkle=(x,y,n=9)=>{for(let i=0;i<n;i++){const e=document.createElement('div'),a=i/n*6.283;e.className='star';e.style.cssText=`left:${x}px;top:${y}px;--x:${Math.cos(a)*90}px;--y:${Math.sin(a)*90}px`;e.innerHTML=S(`<path d="${starD}" fill="${['#ffd23f','#ff4f8b','#fff'][i%3]}"/>`,'0 0 24 24');stage.append(e);setTimeout(()=>e.remove(),800)}};
-const show=id=>{for(const i of['home','hello','party','book'])$(i).hidden=i!=id;$('hud').hidden=id!='game'};
+const show=id=>{for(const i of['home','hello','party','book','photo','maker'])$(i).hidden=i!=id;$('hud').hidden=id!='game'};
 const reset=()=>{timers.forEach(clearTimeout);timers=[];busy=false};
-const goHome=()=>{reset();mode='';$('spots').innerHTML='';show('home')};
+const goHome=()=>{reset();mode='';pic=null;$('spots').innerHTML='';show('home')};
 
 const tray=()=>{$('tray').innerHTML=cast.map(c=>`<div class="${c.got?'got':''}">${beasts[c.b].svg}</div>`).join('')};
-const askNext=()=>{aim=mode=='hard'?cast.find(c=>!c.got):null;$('ask').hidden=!aim;if(aim){const b=beasts[aim.b];$('ask').innerHTML=`<div>${b.svg}</div><span>Find ${the(b)}</span>`;say('Can you find '+the(b)+'?')}};
+const askNext=()=>{aim=mode=='hard'&&!pic?cast.find(c=>!c.got):null;$('ask').hidden=!aim;if(aim){const b=beasts[aim.b];$('ask').innerHTML=`<div>${b.svg}</div><span>Find ${esc(the(b))}</span>`;say('Can you find '+the(b)+'?')}};
+/* up to two of their own fairies, then friends not found yet, so the book fills up */
+const deal=n=>{const all=mix(beasts.keys());cast=mix([...all.filter(i=>i>=BASE).slice(0,2),...all.filter(i=>i<BASE&&!book.includes(i)),...all.filter(i=>book.includes(i))].slice(0,n)).map(b=>({b,got:false}))};
 const start=m=>{
-  reset();mode=m;paint();show('game');
+  reset();pic=null;mode=m;paint();show('game');
   const n=m=='easy'?4:6;
-  /* new friends first, so the book fills up */
-  const all=mix(beasts.keys()),pick=mix([...all.filter(i=>!book.includes(i)),...all.filter(i=>book.includes(i))].slice(0,n));
-  cast=pick.map(b=>({b,got:false}));
+  deal(n);
   const cov=mix([...places[place].cov,...places[place].cov]).slice(0,8),where=mix([0,1,2,3,4,5,6,7]);
   spots=pos.map((p,i)=>({cov:cov[i],who:cast[where.indexOf(i)]||null}));
   $('spots').innerHTML=spots.map((s,i)=>{const[a,b,c,d]=pos[i];return`<button class="spot ${m}" data-i="${i}" aria-label="Look behind the ${s.cov[0]}" style="--px:${a}%;--py:${b}%;--lx:${c}%;--ly:${d}%;z-index:${i+1}">${s.who?`<div class="hole"><div class="who">${beasts[s.who.b].svg}</div></div>`:''}<div class="cover">${S(s.cov[1])}</div></button>`}).join('');
@@ -190,42 +251,108 @@ const start=m=>{
 const tick=()=>{later(()=>{
   if(!busy){
     const idle=Date.now()-last,hid=spots.filter(s=>s.who&&!s.who.got);
-    if(mode=='hard'){const s=hid[Math.random()*hid.length|0];s&&flash(s,'up',1300)}
-    if(idle>(mode=='easy'?5000:14000)){const s=mode=='hard'?hid.find(s=>s.who==aim):hid[0];s&&flash(s,'hint',1400);if(s&&mode=='hard')flash(s,'up',1400)}
+    if(mode=='hard'&&!pic){const s=hid[Math.random()*hid.length|0];s&&flash(s,'up',1300)}
+    if(idle>(mode=='easy'?5000:14000)){help(1400)}
   }tick()},1700)};
+const help=ms=>{const hid=spots.filter(s=>s.who&&!s.who.got),s=aim?hid.find(s=>s.who==aim):hid[0];if(s){flash(s,'hint',ms);flash(s,'up',ms)}};
 const flash=(s,c,ms)=>{s.el.classList.add(c);later(()=>s.el.classList.remove(c),ms)};
 
 const found=s=>{
-  busy=true;s.who.got=true;s.el.classList.add('gone');
-  const b=beasts[s.who.b];if(!book.includes(s.who.b)){book.push(s.who.b);try{localStorage.setItem('fairybook',JSON.stringify(book))}catch{}}
+  busy=true;s.who.got=true;s.el.classList.add(pic?'out':'gone');
+  const b=beasts[s.who.b];if(s.who.b<BASE&&!book.includes(s.who.b)){book.push(s.who.b);try{localStorage.setItem('fairybook',JSON.stringify(book))}catch{}}
   chime();say('You found '+the(b)+'!');
-  $('hello').innerHTML=`<div>${b.svg}</div>${b.name}!`;$('hello').hidden=false;
+  $('hello').innerHTML=`<div>${b.svg}</div>${esc(b.name)}!`;$('hello').hidden=false;
   sparkle(stage.clientWidth/2,stage.clientHeight/2,14);tray();
   later(()=>{$('hello').hidden=true;busy=false;last=Date.now();cast.every(c=>c.got)?party():askNext()},2000)};
-const party=()=>{reset();show('party');$('spots').innerHTML='';$('gang').innerHTML=cast.map(c=>`<div>${beasts[c.b].svg}</div>`).join('');
+const party=()=>{reset();if(pic)develop();for(const i of['shot','hold','again'])$(i).hidden=!pic;$('gang').hidden=!!pic;$('next').textContent=pic?'Hide again':'Play again';show('party');$('spots').innerHTML='';$('gang').innerHTML=cast.map(c=>`<div>${beasts[c.b].svg}</div>`).join('');
   scale.forEach((f,i)=>note(f,i*.1,.5));say('Hooray! You found them all!');
   for(let i=0;i<7;i++)later(()=>sparkle(Math.random()*stage.clientWidth,Math.random()*stage.clientHeight*.7,10),i*350)};
 
 $('spots').addEventListener('click',e=>{
-  const el=e.target.closest('.spot');if(!el||busy)return;
+  const el=e.target.closest('.spot,.pspot');if(!el||busy)return;
   const s=spots[el.dataset.i],w=s.who&&!s.who.got?s.who:null;last=Date.now();
-  if(w&&(mode=='easy'||w==aim))return found(s);
+  if(w&&(pic||mode=='easy'||w==aim))return found(s);
   el.classList.remove('shake');void el.offsetWidth;flash(s,'shake',500);
   if(w){flash(s,'hi',1100);note(392,0,.2);note(494,.12,.3);say("Peekaboo! That's "+the(beasts[w.b])+'.')}
   else{note(330,0,.18,.1,'triangle');note(262,.12,.25,.1,'triangle')}});
-stage.addEventListener('pointerdown',e=>{if(mode&&!busy&&!e.target.closest('#hud,#party')){const r=stage.getBoundingClientRect();sparkle(e.clientX-r.left,e.clientY-r.top,5);if(!e.target.closest('.spot'))note(scale[Math.random()*8|0],0,.3,.08)}});
+stage.addEventListener('pointerdown',e=>{if(mode&&!busy&&!e.target.closest('#hud,#party')){const r=stage.getBoundingClientRect();sparkle(e.clientX-r.left,e.clientY-r.top,5);if(!e.target.closest('.spot,.pspot'))note(scale[Math.random()*8|0],0,.3,.08)}});
 document.addEventListener('click',wake,true);
 
 $('easy').onclick=()=>{chime();start('easy')};
 $('hard').onclick=()=>{chime();start('hard')};
 $('back').onclick=$('stop').onclick=goHome;
-$('next').onclick=()=>{place=(place+1)%3;start(mode)};
+$('next').onclick=()=>{if(pic)return hide(pic);place=(place+1)%3;start(mode)};
 $('ask').onclick=()=>aim&&say('Find '+the(beasts[aim.b]));$('ask').style.pointerEvents='auto';
 const horn=()=>$('snd').innerHTML=S(P('M3 9v6h4l6 5V4L7 9z','#ff4f8b')+(on?L('M16.500 8.500q3 3.500 0 7M19 6q5 6 0 12','#123c46',2):L('M17 9l5 6M22 9l-5 6','#123c46',2.200)),'0 0 24 24');
+$('wand').onclick=()=>{if(busy)return;last=Date.now();note(1175,0,.3);note(1568,.1,.4);help(1800)};
 $('snd').onclick=()=>{on=!on;if(!on)try{speechSynthesis.cancel()}catch{}horn()};
-$('bookBtn').onclick=()=>{$('pages').innerHTML=beasts.map((b,i)=>{const h=book.includes(i);return`<button class="${h?'':'no'}" data-b="${i}"><i>${b.svg}</i>${h?b.name:'Still hiding'}</button>`}).join('');show('book')};
-$('pages').onclick=e=>{const p=e.target.closest('button');if(!p)return;chime();say(p.className=='no'?'Still hiding!':beasts[p.dataset.b].name)};
+$('bookBtn').onclick=()=>{$('pages').innerHTML=beasts.map((b,i)=>{const h=b.own||book.includes(i);return`<button class="${h?'':'no'}" data-b="${i}"><i>${b.svg}</i>${h?esc(b.name):'Still hiding'}</button>`}).join('');show('book')};
+$('pages').onclick=e=>{const p=e.target.closest('button');if(!p)return;chime();if(+p.dataset.b>=BASE)return edit(p.dataset.b-BASE);say(p.className=='no'?'Still hiding!':beasts[p.dataset.b].name)};
 $('shut').onclick=goHome;
+
+
+/* ---- photo magic: the picture never leaves the device ---- */
+const tuft=S([20,45,70,130,155,180].map((x,i)=>E(x,34,24,9,i%2?'#3fae58':'#2c8f4e',i<3?62-i*18:-20-i*8)).join('')+E(100,46,92,14,'#2c8f4e')+flower(38,38,8,'#ff9dbd')+flower(100,30,9,'#fff')+flower(164,38,8,'#ffd23f'),'0 0 200 60','preserveAspectRatio="none"');
+const load=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u});
+/* look for level edges (table tops, fences, toys) that a friend can peek over */
+const nooks=(img,n,f)=>{
+  const W=100,H=Math.max(20,Math.round(W*img.naturalHeight/img.naturalWidth)),c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,W,H);const d=g.getImageData(0,0,W,H).data;
+  const lum=(x,y)=>{const k=(y*W+x)*4;return d[k]*.3+d[k+1]*.59+d[k+2]*.11};
+  const z=Math.round(Math.min(W,H)*f),all=[];
+  for(let y=Math.ceil(z*.64)+1;y<H-2&&y+z*.36<H;y+=1)for(let x=1;x+z<W-1;x+=2){
+    let e=0,b=0,k=0;for(let i=Math.round(z*.15);i<z*.85;i++){e+=lum(x+i,y+1)-lum(x+i,y-2);b+=lum(x+i,y-3>0?y-3:0);k++}
+    all.push({x,y,e:Math.abs(e/k),b:b/k,q:Math.min(70,Math.abs(e/k))+Math.random()*16})}
+  all.sort((a,b)=>b.q-a.q);const got=[];
+  for(let gap=1.250;got.length<n&&gap>.3;gap-=.2)for(const a of all){if(got.length>=n)break;if(got.every(o=>Math.hypot(o.x-a.x,o.y-a.y)>z*gap))got.push(a)}
+  return got.map(a=>({x:a.x/W,y:(a.y-z*.64)/H,s:z/W,soft:a.e<16,b:Math.max(.72,Math.min(1.050,.62+a.b/400))}))};
+const hide=async p=>{
+  reset();let img;try{img=await load(p.url)}catch{$('msg').textContent='That photo would not open. Please try another one.';return show('photo')}
+  pic=p;pic.img=img;mode=lvl;const n=mode=='easy'?3:5;deal(n);
+  const at=nooks(img,n,mode=='easy'?.32:.21);cast.length=at.length;
+  spots=at.map((a,i)=>({...a,cov:['photo'],who:cast[i]}));
+  $('spots').innerHTML=`<div id="frame" style="--r:${img.naturalWidth/img.naturalHeight}"><img alt="Your photo" src="${p.url}">${spots.map((s,i)=>`<button class="pspot ${mode}" data-i="${i}" aria-label="Hiding friend" style="left:${s.x*100}%;top:${s.y*100}%;width:${s.s*100}%;--b:${s.b};z-index:${1+Math.round(s.y*50)}"><div class="pw">${beasts[s.who.b].svg}</div>${s.soft?`<div class="tuft">${tuft}</div>`:''}</button>`).join('')}</div>`;
+  spots.forEach((s,i)=>s.el=$('frame').children[i+1]);
+  show('game');tray();askNext();last=Date.now();say('Who is hiding in your photo?');tick()};
+/* paint the finished picture so it can be saved */
+const develop=async()=>{const p=pic,list=spots.map(s=>({...s}));$('shot').src=p.url;
+  try{const c=document.createElement('canvas'),W=c.width=p.img.naturalWidth,H=c.height=p.img.naturalHeight,g=c.getContext('2d');g.drawImage(p.img,0,0,W,H);
+    for(const s of list){const i=await load('data:image/svg+xml,'+encodeURIComponent(beasts[s.who.b].svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"')));g.drawImage(i,s.x*W,s.y*H,s.s*W,s.s*W)}
+    if(pic==p)$('shot').src=c.toDataURL('image/jpeg',.9)}catch{}};
+/* small album kept in this browser only */
+const db=new Promise((ok,no)=>{try{const q=indexedDB.open('fairyphotos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=q.onblocked=()=>no(q.error)}catch(e){no(e)}});db.catch(()=>{});
+const store=async(m,f)=>{const t=(await db).transaction('p',m),q=f(t.objectStore('p'));return new Promise((ok,no)=>{t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>no(t.error)})};
+let shots=[];
+const album=async()=>{try{shots=(await store('readonly',o=>o.getAll())).reverse()}catch{}
+  $('album').innerHTML=shots.map((p,i)=>`<button data-i="${i}" aria-label="Play photo ${i+1}"><img alt="" src="${p.url}"></button>`).join('');$('wipe').hidden=!shots.length;$('wipe').textContent='Clear my photos'};
+const openPhoto=()=>{goHome();show('photo');album()};
+const take=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  $('msg').textContent='Sprinkling fairy dust...';const u=URL.createObjectURL(f);
+  try{const i=await load(u),k=Math.min(1,1280/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+    const p={id:Date.now(),url:c.toDataURL('image/jpeg',.85)};
+    try{await store('readwrite',o=>{o.put({...p})});const ids=await store('readonly',o=>o.getAllKeys());if(ids.length>8)await store('readwrite',o=>{ids.slice(0,-8).forEach(x=>o.delete(x))})}catch{}
+    $('msg').textContent='Take another one, or tap an old photo to play it again.';await hide(p)
+  }catch{$('msg').textContent='That photo would not open. Please try another one.'}finally{URL.revokeObjectURL(u)}};
+$('cam').onchange=$('pic').onchange=take;
+$('toPhoto').onclick=()=>{chime();openPhoto()};$('again').onclick=openPhoto;$('photoBack').onclick=goHome;
+$('album').onclick=e=>{const b=e.target.closest('button');if(b)hide(shots[b.dataset.i])};
+$('wipe').onclick=async()=>{if($('wipe').textContent!='Tap again to clear them all')return $('wipe').textContent='Tap again to clear them all';try{await store('readwrite',o=>{o.clear()})}catch{}shots=[];album()};
+$('lvl').onclick=e=>{const b=e.target.closest('button');if(!b)return;lvl=b.dataset.l;for(const x of $('lvl').children)x.setAttribute('aria-pressed',x==b)};
+
+/* ---- fairy maker ---- */
+let draft=null,slot=-1;
+const chance=()=>Object.fromEntries(Object.keys(kit).map(k=>[k,Math.random()*kit[k].length|0]));
+const dress2=()=>{$('look').innerHTML=draw(draft);
+  $('opts').innerHTML=Object.keys(kit).map(k=>`<div>${k}<p>${kit[k].map((v,i)=>`<button data-k="${k}" data-v="${i}" aria-label="${k} ${i+1}" aria-pressed="${draft[k]==i}" ${k=='Crown'||k=='Style'?'':`style="background:${Array.isArray(v)?v[0]:v}"`}>${k=='Crown'?S(v,'50 -10 100 70'):k=='Style'?S(E(100,96,54,58,'#6b3b22')+hairX[i]('#6b3b22')+C(100,86,38,'#f6c9a0')+P('M56 82C54 42 80 30 101 31s46 10 43 51C132 76 122 66 116 54 104 70 78 74 56 82z','#6b3b22'),'15 20 170 140'):''}</button>`).join('')}</p></div>`).join('')};
+const edit=i=>{slot=i;draft=mine[i]?{...mine[i]}:chance();$('nm').value=draft.name||'';$('drop').hidden=!mine[i];dress2();show('maker');$('maker').scrollTop=0};
+$('toMaker').onclick=()=>{chime();edit(-1)};$('makerBack').onclick=()=>{draft=null;goHome()};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;draft[k]=+v;dress2();$('opts').querySelector(`[data-k="${k}"][data-v="${v}"]`).focus({preventScroll:true});note(scale[v%8],0,.25)};
+$('mix').onclick=()=>{draft=chance();dress2();chime()};
+const saveMine=()=>{try{localStorage.setItem('fairymine',JSON.stringify(mine))}catch{}join();draft=null};
+$('keep').onclick=()=>{draft.name=$('nm').value.trim().slice(0,16);if(mine[slot])mine[slot]=draft;else mine.push(draft);const n=draft.name;saveMine();$('bookBtn').onclick();chime();say((n||'Your fairy')+' has joined the game!')};
+$('drop').onclick=()=>{mine.splice(slot,1);saveMine();$('bookBtn').onclick()};
+$('toPhoto').firstChild.innerHTML=S(P('M70 46h60l12 22h34q14 0 14 14v84q0 14-14 14H24q-14 0-14-14V82q0-14 14-14h34z','#0f6d7c')+C(100,120,42,'#fff')+C(100,120,32,'#5fcfe0')+star(100,120,2,'#ffd23f')+E(160,88,10,7,'#ff4f8b'));
+$('toMaker').firstChild.innerHTML=draw({Skin:1,Hair:5,Dress:4,Wings:3,Crown:2,Style:2});
 
 $('land').innerHTML=land;horn();paint();
 $('flies').innerHTML=[[12,30],[82,26],[50,48],[20,66],[88,62]].map(([x,y],i)=>`<div class="fly" style="left:${x}%;top:${y}%;animation-delay:-${i*1.300}s"></div>`).join('');
