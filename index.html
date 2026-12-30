@@ -22,6 +22,8 @@ svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
 #stage[data-p="0"]{--s1:#5fcfe0;--s2:#fff1bd;--g1:#a9dd74;--g2:#7fca5b;--g3:#58b352;--g4:#3b9a50;--dot:#fff}
 #stage[data-p="1"]{--s1:#ff8f7a;--s2:#ffe0a3;--g1:#5fae8f;--g2:#3d9480;--g3:#277a70;--g4:#1a6261;--dot:#ffd98a}
 #stage[data-p="2"]{--s1:#0c3558;--s2:#2f8f9d;--g1:#2a9aa6;--g2:#1f8195;--g3:#176a83;--g4:#10526d;--dot:#bff5ea}
+#stage[data-p="3"]{--s1:#6fa8dc;--s2:#ffd9e4;--g1:#fff;--g2:#e3f1fb;--g3:#c6e0f3;--g4:#a3cae6;--dot:#7fb2d9}
+#stage[data-p="4"]{--s1:#4f9be0;--s2:#ffe3b8;--g1:#fff3f7;--g2:#ffd6e4;--g3:#ffbcd3;--g4:#f79fc0;--dot:#fff}
 #sky{position:absolute;inset:0 0 auto;height:45%}#sky svg,#land svg{overflow:hidden}
 #land{position:absolute;inset:30% 0 0}
 .fly{position:absolute;width:10px;height:10px;border-radius:50%;background:#fffbd0;box-shadow:0 0 0 5px #fffbd055;animation:fly 6s ease-in-out infinite alternate;pointer-events:none}
@@ -49,7 +51,7 @@ h1{margin:0;font-weight:800;font-size:clamp(38px,11cqw,68px);line-height:1;text-
 <div id="hero"></div>
 <div id="modes">
 <button id="easy"><i></i>Peekaboo<small>Easy, age 3</small></button>
-<button id="hard"><i></i>Magic hunt<small>Tricky, age 6</small></button>
+<button id="hard"><i></i>Fairy levels<small>10 levels, age 6</small></button>
 <button id="toPhoto"><i></i>Photo magic<small>Hide in your photo</small></button>
 <button id="toMaker"><i></i>Make a fairy<small>Design your own</small></button>
 </div>
@@ -67,6 +69,10 @@ h1{margin:0;font-weight:800;font-size:clamp(38px,11cqw,68px);line-height:1;text-
 #ask div{width:52px;height:52px;flex:none}
 .spot{position:absolute;left:var(--px);top:var(--py);width:min(42cqw,22cqh);aspect-ratio:1;transform:translate(-50%,-50%)}
 @container (min-aspect-ratio:1/1){.spot{left:var(--lx);top:var(--ly);width:min(23cqw,40cqh)}}
+.spot.sm{width:min(32cqw,19cqh)}
+@container (min-aspect-ratio:1/1){.spot.sm{width:min(17cqw,38cqh)}}
+#dark{position:absolute;inset:0;z-index:30;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,55%),#ffe9a022 0,#ffe9a011 min(17cqw,12cqh),#041525e0 min(38cqw,25cqh))}
+#stage.night{touch-action:none}
 .hole{position:absolute;inset:0;clip-path:inset(-60% -30% 30% -30%);pointer-events:none}
 .who{position:absolute;left:18%;bottom:0;width:64%;height:64%;transform:translateY(48%);transition:transform .35s cubic-bezier(.3,1.5,.6,1)}
 .easy .who{transform:translateY(-34%)}
@@ -81,7 +87,7 @@ h1{margin:0;font-weight:800;font-size:clamp(38px,11cqw,68px);line-height:1;text-
 @keyframes shake{20%{transform:rotate(-7deg)}50%{transform:rotate(6deg) scale(1.05)}75%{transform:rotate(-4deg)}}
 .star{position:absolute;z-index:70;width:22px;height:22px;margin:-11px;pointer-events:none;animation:burst .8s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.2);opacity:0}}
-#hello,#party,#book,#photo,#maker{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 16px;text-align:center}
+#hello,#party,#book,#photo,#maker,#map,#intro{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 16px;text-align:center}
 #hello{background:#0b3c4699;color:#fff;font-weight:800;font-size:clamp(32px,9cqw,54px);line-height:1.05}
 #hello div{width:min(74cqw,52cqh);aspect-ratio:1;animation:pop .5s cubic-bezier(.3,1.7,.6,1)}
 @keyframes pop{from{transform:scale(.2) rotate(-20deg)}}
@@ -93,7 +99,21 @@ h2{margin:0;font-size:clamp(34px,9.5cqw,56px);font-weight:800;line-height:1.05}
 #party .big{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #b98200;font-size:28px;padding:18px 40px 14px}
 #party .plain{min-height:48px;padding:8px 20px;font-size:19px}
 #book,#photo,#maker{background:#ffe9a8;justify-content:flex-start;overflow-y:auto}
-#photo{background:#8fe0d6}#maker{background:#ffc4d8}
+#photo{background:#8fe0d6}
+#map{background:#7fcf9a;justify-content:flex-start;overflow-y:auto}#map>*{flex:none}
+#intro{background:#0f6d7c;color:#fff}#intro>div{height:min(56cqw,34cqh);aspect-ratio:1}#intro p{margin:0;font-size:clamp(21px,5.8cqw,28px);max-width:17em;line-height:1.2}
+#path{position:relative;width:min(100%,430px);aspect-ratio:4/5;margin-bottom:20px}
+#path>svg{position:absolute;inset:0}#path>svg:nth-child(2){display:none}
+#path button{position:absolute;left:var(--px);top:var(--py);width:23%;transform:translate(-50%,-50%)}
+#path b{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;border:6px solid #fffdf4;background:var(--c);box-shadow:0 6px 0 #1f6b44;font-size:clamp(28px,8cqw,38px);font-weight:800;color:#fff;text-shadow:0 2px 0 #0b3c4699,0 0 6px #0b3c4688;padding-top:6px;line-height:1}
+#path b svg{width:46%;height:46%;margin-top:-6px}
+#path .now b{outline:6px solid var(--sun);animation:bob .8s ease-in-out infinite alternate}
+#path [disabled]{cursor:default}#path [disabled] b{background:#a9bfb2}
+#path i{position:absolute;left:0;right:0;top:84%;display:flex;justify-content:center}
+#path i svg{width:36%;height:auto;aspect-ratio:1}
+@container (min-aspect-ratio:1/1){#path{width:min(100%,860px);aspect-ratio:2.6}#path button{left:var(--lx);top:var(--ly);width:min(12%,100px)}#path>svg:nth-child(1){display:none}#path>svg:nth-child(2){display:block}}
+#won{display:flex;gap:6px}#won svg{width:clamp(54px,17cqw,84px);height:auto;aspect-ratio:1;animation:pop .5s}
+#maker{background:#ffc4d8}
 #frame{position:absolute;left:50%;top:calc(138px + (100cqh - 156px)/2);transform:translate(-50%,-50%);width:min(100cqw - 24px,(100cqh - 156px)*var(--r));aspect-ratio:var(--r);background:#fff;box-shadow:0 0 0 7px #fffdf4,0 10px 0 7px #0b3c4655;border-radius:6px}
 #frame>img{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;pointer-events:none}
 .pspot{position:absolute;aspect-ratio:1}
@@ -118,7 +138,7 @@ label.big:focus-within{outline:4px solid #fff;outline-offset:3px}
 .plain{min-height:46px;padding:6px 18px;font-size:17px;text-decoration:underline}
 #shot{max-width:min(100%,640px);max-height:50cqh;border:7px solid #fffdf4;border-radius:10px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 #look{height:min(60cqw,28cqh);width:100%;flex:none;position:sticky;top:-20px;z-index:2;background:#ffc4d8;padding:6px 0}
-#party{overflow-y:auto;gap:12px}#party>*{flex:none}#book .big,#photo .big,#maker .big{flex:none}
+#party{overflow-y:auto;gap:12px;justify-content:safe center}#party>*{flex:none}#book .big,#photo .big,#maker .big{flex:none}
 #opts{display:grid;gap:10px;width:min(100%,460px)}
 #opts div{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;text-align:left}
 #opts p{margin:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -131,14 +151,16 @@ label.big:focus-within{outline:4px solid #fff;outline-offset:3px}
 #pages i{display:block;aspect-ratio:1;max-width:130px;margin:0 auto 4px}
 #pages .no svg{filter:brightness(0);opacity:.18}
 </style>
-<div id="spots"></div>
+<div id="spots"></div><div id="dark" hidden></div>
 <div id="hud" hidden>
 <button id="back" aria-label="Go to start"><svg viewBox="0 0 24 24"><path d="M2 12 12 3l10 9h-3v9h-5v-6h-4v6H5v-9z" fill="#ff4f8b"/></svg></button>
 <div id="mid"><div id="ask"></div><div id="tray"></div></div>
 <div><button id="snd" aria-label="Sound on or off"></button><button id="wand" aria-label="Magic wand hint"><svg viewBox="0 0 24 24"><path d="M3 21 13 11" stroke="#123c46" stroke-width="3.500" stroke-linecap="round"/><path d="M16 1l2 4.500 5 .5-3.800 3.300 1.200 4.900L16 11.700l-4.400 2.500 1.200-4.900L9 6l5-.5z" fill="#ffb400"/></svg></button></div>
 </div>
 <section id="hello" hidden></section>
-<section id="party" hidden><h2>You found them all!</h2><div id="gang"></div><img id="shot" alt="Your photo with the magical friends in it" hidden><div id="hold" hidden>Press and hold the picture to save it</div><button id="next" class="big">Play again</button><button id="again" class="plain" hidden>Try another photo</button><button id="stop" class="plain">All done</button></section>
+<section id="map" hidden><h2>Fairy levels</h2><div id="path"></div><button id="mapBack" class="big">Back</button><button id="redo" class="plain">Start all levels again</button></section>
+<section id="intro" hidden><h2></h2><div></div><p></p><button id="go" class="big sun">Go!</button></section>
+<section id="party" hidden><h2>You found them all!</h2><div id="won"></div><div id="gang"></div><img id="shot" alt="Your photo with the magical friends in it" hidden><div id="hold" hidden>Press and hold the picture to save it</div><button id="next" class="big">Play again</button><button id="again" class="plain" hidden>Try another photo</button><button id="stop" class="plain">All done</button></section>
 <section id="photo" hidden><h2>Photo magic</h2>
 <div class="pick" id="lvl"><button data-l="easy" aria-pressed="true">Easy</button><button data-l="hard" aria-pressed="false">Tricky</button></div>
 <div class="row"><label class="big">Take a photo<input id="cam" type="file" accept="image/*" capture="environment"></label>
@@ -178,7 +200,9 @@ const beasts=[
 ['Star bunny',[-1,1].map(k=>E(100+k*26,36,15,38,'#d9c6f5',k*12)+E(100+k*26,38,8,28,'#ff9fc0',k*12)).join('')+E(100,158,38,36,'#d9c6f5')+E(100,164,22,24,'#fff')+E(80,191,15,8,'#fff')+E(120,191,15,8,'#fff')+E(100,98,48,43,'#d9c6f5')+star(100,70,1.200,'#ffd23f')+face(98,21)+P('M95 106h10l-5 6z','#ff5f86')],
 ['Toadstool pixie',E(100,150,40,44,'#fff0d6')+L('M66 148l-20 14M134 148l20 14','#fff0d6',11)+E(82,192,14,8,'#c23a3a')+E(118,192,14,8,'#c23a3a')+E(100,108,44,38,'#fff0d6')+P('M22 84C22 38 58 10 100 10s78 28 78 74q-78 26-156 0z','#f0463f')+P('M120 13c36 8 58 36 58 71q-20 7-42 10 6-46-16-81z','#cf2f38')+E(66,52,15,12,'#fff',-20)+E(108,34,14,10,'#fff')+E(144,64,13,12,'#fff',20)+E(98,74,11,8,'#fff')+face(116,18)],
 ['Firebird',[-1,1].map(k=>P(`M${100+k*30} 130q${k*50}-36 ${k*66}-6 ${k*-12} 2-${k>0?12:-12} 12 ${k*4} 8-${k>0?14:-14} 14 0 12-${k>0?36:-36} 14z`,'#ff5a3c')).join('')+P('M100 170l-26 28 14-2 12 4 12-4 14 2z','#ffd23f')+E(100,136,42,46,'#ff8a2b')+E(100,148,26,30,'#ffd873')+P('M78 52q-14-26 4-44 2 16 12 20 0-20 12-28 2 18 8 26 8-4 12-14 8 22-6 42z','#ff4a3c')+C(100,84,43,'#ff8a2b')+face(82,20,'#ffd23f')+P('M86 92h28l-14 17z','#ffd23f')+P('M100 92h14l-14 17z','#eda71c')]
+,['Golden fairy',girl('#f2c08f','#fff0a8',dress('#ffc62e','#f09f12','#f2c08f')+star(100,146,1.200,'#fff'),wings('#ffe27a','#fff8d6'),P('M66 46l-6-36 22 18 18-28 18 28 22-18-6 36q-34-16-68 0z','#ffb400')+C(100,28,6,'#ff4f8b')+C(78,34,4,'#4fb8ee')+C(122,34,4,'#4fb8ee'))]
 ].map(([name,art])=>({name,svg:S(art)}));
+const GOLD=beasts.length-1;
 /* fairies the children design themselves, added after the built-in ones */
 const BASE=beasts.length,esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const kit={
@@ -202,6 +226,11 @@ const stump=(a,b,t)=>sh+P('M30 108q70-20 140 0l4 58 16 22H10l16-22z',a)+P('M130 
 const rock=(a,b,l)=>sh+P('M12 184Q12 130 48 108 98 86 146 104q42 26 42 80-88 14-176 0z',a)+P('M146 104q42 26 42 80-28 5-56 6 34-40 14-86z',b)+E(76,118,28,9,l,-14)+E(42,186,24,9,'#7fca5b')+E(152,187,26,8,'#7fca5b');
 const shell=(a,b,l)=>sh+P('M100 186C40 186 8 160 12 128 22 98 60 90 100 90s78 8 88 38c4 32-28 58-88 58z',a)+P('M146 96c24 6 38 16 42 32 4 32-28 58-88 58 44-14 62-50 46-90z',b,'opacity=".6"')+L('M100 180V98M88 180 58 102M112 180l30-78M76 176 24 124M124 176l52-52',l,5)+P('M72 178h56l10 14H62z',b);
 const tulip=(a,b,c)=>sh+L('M100 140v46','#2c8f4e',12)+E(56,176,44,13,'#3fae58',20)+E(144,176,44,13,'#2c8f4e',-20)+P('M16 92q26 6 40 22 18-22 44-26 26 4 44 26 14-16 40-22 8 72-84 72T16 92z',a)+P('M184 92q8 72-84 72 48-10 44-50 14-16 40-22z',b)+P('M100 88q26 12 26 44t-26 32q-26 0-26-32t26-44z',c);
+const mound=(a,b,c)=>sh+blob(a,b,c);
+const pine=sh+P('M88 160h24v30H88z','#83492a')+P('M100 76 178 172q-78 20-156 0z','#2c8f7a')+P('M100 76l78 96q-20 6-44 8 0-50-34-104z','#1f7265')+P('M100 76l34 42q-10 12-20 2-12 14-24 0-12 10-24-2z','#fff')+P('M46 142q12 12 24 2 14 14 30 0 16 14 30 0 12 10 24-2l24 30q-14 12-26 2-14 14-30 2-22 14-44 0-16 12-30-2-14 10-26 0z','#fff');
+const igloo=sh+P('M10 184C10 118 52 88 100 88s90 30 90 96q-90 12-180 0z','#e9f6ff')+P('M138 98c34 14 52 44 52 86q-22 4-46 5 10-52-6-91z','#b9dbf0')+L('M20 144q80-14 160 0M42 114q58-12 116 0M70 92l-6 20M128 92l8 20M34 118l-8 22M166 118l8 22','#9cc8e4',4)+P('M66 190v-24q0-32 34-32t34 32v24z','#8fbfdf')+P('M78 190v-22q0-22 22-22t22 22v22z','#2f5f8a');
+const tower=(a,b,c)=>sh+P('M34 112h132v72q-66 12-132 0z',a)+P('M126 112h40v72q-18 4-40 5z',b)+P('M24 88h24v12h18V88h24v12h20V88h24v12h18V88h24v32H24z',a)+P('M126 100h26V88h24v32h-50z',b)+P('M80 190v-28q0-22 20-22t20 22v28z',c)+[50,134].map(x=>`<rect x="${x}" y="134" width="16" height="22" rx="8" fill="${c}"/>`).join('');
+const gift=(a,b,c)=>sh+P('M26 122h148v60q-74 10-148 0z',a)+P('M130 122h44v60q-20 3-44 5z',b)+P('M16 96h168v30H16z',a)+P('M134 96h50v30h-50z',b)+P('M88 96h24v91H88z',c)+P('M100 98Q58 104 56 82q10-20 44 14 34-34 44-14-2 22-44 16z',c);
 const G=['#46b04e','#74cf62','#2f9147'],T=['#1f8f7c','#49b795','#15705f'],K=['#1fa38f','#57d0b4','#14796f'];
 const places=[
 {name:'meadow',cov:[['bush',bush(...G,'#fff')],['tulip',tulip('#ff6f9c','#e54a80','#ff9dbd')],['toadstool',shroom('#f0463f','#cf2f38')],['rock',rock('#b7c3cf','#94a4b5','#dfe7ee')],['tulip',tulip('#ffc93a','#f0a51c','#ffe07a')],['tree stump',stump('#a8683c','#83492a','#efcf9b')]],
@@ -209,9 +238,29 @@ sky:C(500,250,150,'#fff3b0')+C(500,250,104,'#ffe066')+L('M130 420a370 340 0 0 1 
 {name:'toadstool wood',cov:[['toadstool',shroom('#ff7a45','#e0552c')],['bush',bush(...T,'#ffd23f')],['tree stump',stump('#8f5545','#6c3a34','#f2c49a')],['toadstool',shroom('#e8437f','#bf2a63')],['bush',bush(...T,'#ff9dbd')],['rock',rock('#8aa7a5','#648886','#c0d6d0')]],
 sky:C(500,280,130,'#fff0c2')+[180,320,680,820,60,940].map((x,i)=>P(`M${x-26} 420q14-160 6-400h40q-8 240 6 400z`,i<4?'#b85a5c':'#8d3f52')+E(x,30,110,66,i<4?'#e06f62':'#c2575a')).join('')},
 {name:'moon lagoon',cov:[['shell',shell('#ff9dbd','#e56a97','#ffd3e2')],['rock',rock('#5b86a8','#40688c','#9cc3da')],['sea bush',bush(...K,'#ffe27a')],['shell',shell('#ffd98a','#f0ad4e','#fff3cf')],['water lily',tulip('#fff','#cfe6f5','#ffe3ec')],['shell',shell('#9be3dd','#5bbdbb','#e0fbf5')]],
-sky:C(500,215,112,'#fff6cf')+C(540,190,16,'#f0dfa4')+C(465,240,22,'#f0dfa4')+C(520,265,11,'#f0dfa4')+[[230,150],[330,70],[690,90],[790,210],[270,280],[720,310],[120,90],[880,100]].map(([x,y],i)=>star(x,y,i%2?1.200:.8,'#fff3b0')).join('')+P('M0 420V350q90-60 190-10t170 80zM1000 420V330q-110-50-200 10t-170 80z','#1f7386')}];
+sky:C(500,215,112,'#fff6cf')+C(540,190,16,'#f0dfa4')+C(465,240,22,'#f0dfa4')+C(520,265,11,'#f0dfa4')+[[230,150],[330,70],[690,90],[790,210],[270,280],[720,310],[120,90],[880,100]].map(([x,y],i)=>star(x,y,i%2?1.200:.8,'#fff3b0')).join('')+P('M0 420V350q90-60 190-10t170 80zM1000 420V330q-110-50-200 10t-170 80z','#1f7386')},
+{name:'snowy hill',cov:[['igloo',igloo],['snowy tree',pine],['snow pile',mound('#fff','#eef7ff','#c3dcef')],['present',gift('#ff5f7e','#dc3f62','#ffd23f')],['ice rock',rock('#9fd0ec','#76b2d8','#e6f7ff')],['snowy tree',pine]],
+sky:C(500,250,96,'#fff6d8')+P('M0 420V260L160 90 330 300 420 210 520 330 640 170 800 60 1000 280V420z','#a9c8ea')+P('M160 90l62 78-34-8-26 26-28-22-30 12zM800 60l80 86-42-8-34 28-30-24-36 20zM640 170','#fff')+[[230,60],[380,110],[560,60],[690,120],[300,210],[720,250],[470,170],[590,290]].map(([x,y])=>C(x,y,7,'#fff')).join('')},
+{name:'cloud castle',cov:[['cloud',mound('#fff','#f4f9ff','#d3e5f7')],['tower',tower('#c9b3f2','#a78ce0','#ffe27a')],['pink cloud',mound('#ffe0ec','#fff2f7','#f7b3cc')],['present',gift('#3fc0b8','#26a09a','#fff')],['tower',tower('#ffd98a','#f0ad4e','#ff7fa9')],['cloud',mound('#fff','#f4f9ff','#d3e5f7')]],
+sky:C(500,230,150,'#fff3c4')+[[400,170,60],[600,170,60],[500,110,84]].map(([x,y,w])=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="300" fill="#fff"/><rect x="${x+w/6}" y="${y}" width="${w/3}" height="300" fill="#dfe9f8"/>`+P(`M${x-w*.7} ${y}L${x} ${y-w*1.200} ${x+w*.7} ${y}z`,'#ff7fa9')+P(`M${x} ${y-w*1.200}l${w*.7} ${w*1.200}h${-w*.4}z`,'#e85f8c')+E(x-w/8,y+50,w/9,w/6,'#5bb8e8')).join('')+'<rect x="380" y="270" width="240" height="160" fill="#f3f7ff"/>'+P('M468 430v-70q0-36 32-36t32 36v70z','#c98a4f')+[[230,150],[790,190]].map(([x,y])=>E(x,y,86,32,'#fff')+C(x-26,y-22,36,'#fff')+C(x+26,y-16,30,'#fff')).join('')}];
 const land=S(P('M0 90Q250 0 520 80T1000 40V700H0z','var(--g1)')+P('M0 210Q300 120 560 220T1000 180V700H0z','var(--g2)')+P('M0 390Q260 300 540 390T1000 340V700H0z','var(--g3)')+P('M0 560Q300 490 600 570T1000 530V700H0z','var(--g4)')+[[90,170],[480,150],[930,130],[60,330],[520,300],[950,300],[500,470],[40,500],[960,480],[480,650]].map(([x,y])=>E(x,y,7,4,'var(--dot)')+E(x+22,y+12,5,3,'var(--dot)')).join(''),'0 0 1000 700','preserveAspectRatio="none"');
 const pos=[[26,36,13,45],[73,38,38,42],[28,53,63,45],[75,55,88,43],[25,71,15,80],[72,73,40,83],[29,89,64,80],[76,90,88,83]];
+
+const pos12=[[18,36,9,43],[50,38,25,46],[82,36,41,42],[18,54,59,46],[50,56,75,42],[82,54,91,46],[18,72,9,82],[50,74,25,85],[82,72,41,81],[18,90,59,85],[50,91,75,81],[82,90,91,85]];
+/* p place, n friends, h hiding spots, any = any order, peek/every = how long and how often they pop up, swap = they change places */
+const levels=[
+{p:0,n:3,h:8,easy:1,any:1,peek:1,every:1700,t:'Find 3 friends. They are peeking out!'},
+{p:1,n:4,h:8,any:1,peek:1700,every:1900,t:'Now they pop up and down. Find 4 friends!'},
+{p:2,n:5,h:8,any:1,peek:1200,every:1700,t:'Quicker now! Find 5 friends.'},
+{p:3,n:4,h:8,peek:1700,every:1900,t:'Find the right friend. Look at the top to see who!'},
+{p:4,n:5,h:10,peek:1500,every:1800,t:'More places to hide! Remember who is where.'},
+{p:0,n:5,h:8,peek:1500,every:1800,swap:9000,t:'Cheeky! They swap places. Watch for the wiggles.'},
+{p:1,n:5,h:10,peek:1700,every:1700,dark:1,t:'It is dark! Slide your finger to shine the light.'},
+{p:2,n:7,h:12,peek:1200,every:1500,t:'12 hiding places and 7 friends. Look carefully!'},
+{p:3,n:7,h:12,peek:1100,every:1400,swap:7500,t:'Fast friends who swap places!'},
+{p:4,n:7,h:12,peek:950,every:1250,swap:6500,gold:1,t:'The last level! Find everyone, then find the Golden fairy.'}];
+let lev=-1,cfg={},oops=0,stars=[];
+try{const v=JSON.parse(localStorage.getItem('fairylevels'));if(Array.isArray(v))stars=v.slice(0,10).map(x=>Math.min(3,x|0))}catch{}
 
 /* sound */
 let on=true,ac;
@@ -229,32 +278,40 @@ const the=b=>b.own?b.name:'the '+b.name.toLowerCase();
 
 const paint=()=>{stage.dataset.p=place;$('sky').innerHTML=S(places[place].sky,'0 0 1000 400','preserveAspectRatio="xMidYMax slice"')};
 const sparkle=(x,y,n=9)=>{for(let i=0;i<n;i++){const e=document.createElement('div'),a=i/n*6.283;e.className='star';e.style.cssText=`left:${x}px;top:${y}px;--x:${Math.cos(a)*90}px;--y:${Math.sin(a)*90}px`;e.innerHTML=S(`<path d="${starD}" fill="${['#ffd23f','#ff4f8b','#fff'][i%3]}"/>`,'0 0 24 24');stage.append(e);setTimeout(()=>e.remove(),800)}};
-const show=id=>{for(const i of['home','hello','party','book','photo','maker'])$(i).hidden=i!=id;$('hud').hidden=id!='game'};
-const reset=()=>{timers.forEach(clearTimeout);timers=[];busy=false};
-const goHome=()=>{reset();mode='';pic=null;$('spots').innerHTML='';show('home')};
+const show=id=>{for(const i of['home','hello','party','book','photo','maker','map','intro'])$(i).hidden=i!=id;$('hud').hidden=id!='game'};
+const reset=()=>{$('dark').hidden=true;stage.classList.remove('night');timers.forEach(clearTimeout);timers=[];busy=false};
+const goHome=()=>{reset();mode='';pic=null;lev=-1;$('spots').innerHTML='';show('home')};
 
 const tray=()=>{$('tray').innerHTML=cast.map(c=>`<div class="${c.got?'got':''}">${beasts[c.b].svg}</div>`).join('')};
-const askNext=()=>{aim=mode=='hard'&&!pic?cast.find(c=>!c.got):null;$('ask').hidden=!aim;if(aim){const b=beasts[aim.b];$('ask').innerHTML=`<div>${b.svg}</div><span>Find ${esc(the(b))}</span>`;say('Can you find '+the(b)+'?')}};
+const askNext=()=>{aim=mode=='hard'&&!pic&&!cfg.any?cast.find(c=>!c.got):null;$('ask').hidden=!aim&&lev<0;if(lev>=0&&!aim)$('ask').textContent='Level '+(lev+1);if(aim){const b=beasts[aim.b];$('ask').innerHTML=`<div>${b.svg}</div><span>Find ${esc(the(b))}</span>`;say('Can you find '+the(b)+'?')}};
 /* up to two of their own fairies, then friends not found yet, so the book fills up */
-const deal=n=>{const all=mix(beasts.keys());cast=mix([...all.filter(i=>i>=BASE).slice(0,2),...all.filter(i=>i<BASE&&!book.includes(i)),...all.filter(i=>book.includes(i))].slice(0,n)).map(b=>({b,got:false}))};
-const start=m=>{
-  reset();pic=null;mode=m;paint();show('game');
-  const n=m=='easy'?4:6;
-  deal(n);
-  const cov=mix([...places[place].cov,...places[place].cov]).slice(0,8),where=mix([0,1,2,3,4,5,6,7]);
-  spots=pos.map((p,i)=>({cov:cov[i],who:cast[where.indexOf(i)]||null}));
-  $('spots').innerHTML=spots.map((s,i)=>{const[a,b,c,d]=pos[i];return`<button class="spot ${m}" data-i="${i}" aria-label="Look behind the ${s.cov[0]}" style="--px:${a}%;--py:${b}%;--lx:${c}%;--ly:${d}%;z-index:${i+1}">${s.who?`<div class="hole"><div class="who">${beasts[s.who.b].svg}</div></div>`:''}<div class="cover">${S(s.cov[1])}</div></button>`}).join('');
+const deal=n=>{const all=mix(beasts.keys());cast=mix([...all.filter(i=>i>=BASE).slice(0,2),...all.filter(i=>i<GOLD&&!book.includes(i)),...all.filter(i=>i<GOLD&&book.includes(i))].slice(0,n)).map(b=>({b,got:false}))};
+const start=(m,l=-1)=>{
+  reset();pic=null;mode=m;lev=l;cfg=levels[l]||{n:4,h:8,every:1700};oops=0;if(l>=0)place=cfg.p;paint();show('game');
+  deal(cfg.n);if(cfg.gold)cast.push({b:GOLD,got:false});
+  const sm=cfg.h>8,at=sm?mix(pos12.keys()).slice(0,cfg.h).sort((a,b)=>a-b).map(i=>pos12[i]):pos;
+  const cov=mix([...places[place].cov,...places[place].cov]),where=mix(at.keys());
+  spots=at.map((p,i)=>({cov:cov[i],who:cast[where.indexOf(i)]||null}));
+  $('spots').innerHTML=spots.map((s,i)=>{const[a,b,c,d]=at[i];return`<button class="spot ${m}${sm?' sm':''}" data-i="${i}" aria-label="Look behind the ${s.cov[0]}" style="--px:${a}%;--py:${b}%;--lx:${c}%;--ly:${d}%;z-index:${i+1}"><div class="hole"><div class="who">${s.who?beasts[s.who.b].svg:''}</div></div><div class="cover">${S(s.cov[1])}</div></button>`}).join('');
   spots.forEach((s,i)=>s.el=$('spots').children[i]);
+  if(cfg.dark){$('dark').hidden=false;stage.classList.add('night');shine(stage.clientWidth/2,stage.clientHeight*.55)}
   tray();last=Date.now();
-  if(m=='easy')say('Who is hiding? Tap to find them!');
-  askNext();tick()};
+  if(m=='easy'||cfg.any)say('Who is hiding? Tap to find them!');
+  askNext();tick();if(cfg.swap)swapping()};
+const shine=(x,y)=>{$('dark').style.setProperty('--mx',x+'px');$('dark').style.setProperty('--my',y+'px')};
+/* one friend sneaks to another free or taken spot; both covers wiggle as a clue */
+const swapping=()=>later(()=>{
+  const free=s=>!s.who||!s.who.got,a=mix(spots.filter(s=>s.who&&!s.who.got))[0],b=mix(spots.filter(s=>s!=a&&free(s)))[0];
+  if(!busy&&a&&b){for(const s of[a,b]){s.el.classList.remove('up','hi','hint');flash(s,'shake',500)}note(700,0,.15,.06);note(880,.1,.15,.06);
+    later(()=>{if(busy||a.who?.got||b.who?.got)return;[a.who,b.who]=[b.who,a.who];for(const s of[a,b]){s.el.classList.remove('up','hi');s.el.querySelector('.who').innerHTML=s.who?beasts[s.who.b].svg:''}},400)}
+  swapping()},cfg.swap);
 const tick=()=>{later(()=>{
   if(!busy){
     const idle=Date.now()-last,hid=spots.filter(s=>s.who&&!s.who.got);
-    if(mode=='hard'&&!pic){const s=hid[Math.random()*hid.length|0];s&&flash(s,'up',1300)}
-    if(idle>(mode=='easy'?5000:14000)){help(1400)}
-  }tick()},1700)};
-const help=ms=>{const hid=spots.filter(s=>s.who&&!s.who.got),s=aim?hid.find(s=>s.who==aim):hid[0];if(s){flash(s,'hint',ms);flash(s,'up',ms)}};
+    if(mode=='hard'&&!pic){const s=hid[Math.random()*hid.length|0];s&&flash(s,'up',cfg.peek)}
+    if(idle>(mode=='easy'?5000:14000+Math.max(0,lev)*1500))help(1400)
+  }tick()},pic?1700:cfg.every)};
+const help=ms=>{const hid=spots.filter(s=>s.who&&!s.who.got),s=aim?hid.find(s=>s.who==aim):hid[0];if(s){if(cfg.dark&&!pic){const q=s.el.getBoundingClientRect(),o=stage.getBoundingClientRect();shine(q.left-o.left+q.width/2,q.top-o.top+q.height/2)}flash(s,'hint',ms);flash(s,'up',ms)}};
 const flash=(s,c,ms)=>{s.el.classList.add(c);later(()=>s.el.classList.remove(c),ms)};
 
 const found=s=>{
@@ -263,28 +320,46 @@ const found=s=>{
   chime();say('You found '+the(b)+'!');
   $('hello').innerHTML=`<div>${b.svg}</div>${esc(b.name)}!`;$('hello').hidden=false;
   sparkle(stage.clientWidth/2,stage.clientHeight/2,14);tray();
-  later(()=>{$('hello').hidden=true;busy=false;last=Date.now();cast.every(c=>c.got)?party():askNext()},2000)};
-const party=()=>{reset();if(pic)develop();for(const i of['shot','hold','again'])$(i).hidden=!pic;$('gang').hidden=!!pic;$('next').textContent=pic?'Hide again':'Play again';show('party');$('spots').innerHTML='';$('gang').innerHTML=cast.map(c=>`<div>${beasts[c.b].svg}</div>`).join('');
-  scale.forEach((f,i)=>note(f,i*.1,.5));say('Hooray! You found them all!');
+  later(()=>{$('hello').hidden=true;busy=false;last=Date.now();cast.every(c=>c.got)?party():askNext()},lev<0?2000:1500)};
+const party=()=>{reset();if(pic)develop();for(const i of['shot','hold','again'])$(i).hidden=!pic;$('gang').hidden=!!pic;$('next').textContent=pic?'Hide again':'Play again';
+  $('won').innerHTML='';$('party').firstChild.textContent='You found them all!';$('again').textContent='Try another photo';
+  if(lev>=0){const n=cast.length,k=oops<=n/2?3:oops<=n*1.5?2:1;stars[lev]=Math.max(stars[lev]||0,k);try{localStorage.setItem('fairylevels',JSON.stringify([...stars].map(x=>x||0)))}catch{}
+    $('party').firstChild.textContent=lev==9?'You finished every level!':`Level ${lev+1} done!`;
+    $('won').innerHTML=[0,1,2].map(i=>gem(i<k)).join('');$('next').textContent=lev==9?'Level map':'Next level';$('again').textContent='Play this level again';$('again').hidden=false}
+  show('party');$('spots').innerHTML='';$('gang').innerHTML=cast.map(c=>`<div>${beasts[c.b].svg}</div>`).join('');
+  scale.forEach((f,i)=>note(f,i*.1,.5));say(lev==9?'Hooray! You finished every level! You are a fairy finding star!':lev>=0?'Hooray! Level '+(lev+1)+' done!':'Hooray! You found them all!');
   for(let i=0;i<7;i++)later(()=>sparkle(Math.random()*stage.clientWidth,Math.random()*stage.clientHeight*.7,10),i*350)};
 
 $('spots').addEventListener('click',e=>{
   const el=e.target.closest('.spot,.pspot');if(!el||busy)return;
   const s=spots[el.dataset.i],w=s.who&&!s.who.got?s.who:null;last=Date.now();
-  if(w&&(pic||mode=='easy'||w==aim))return found(s);
+  if(w&&(pic||mode=='easy'||cfg.any||w==aim))return found(s);oops++;
   el.classList.remove('shake');void el.offsetWidth;flash(s,'shake',500);
   if(w){flash(s,'hi',1100);note(392,0,.2);note(494,.12,.3);say("Peekaboo! That's "+the(beasts[w.b])+'.')}
   else{note(330,0,.18,.1,'triangle');note(262,.12,.25,.1,'triangle')}});
-stage.addEventListener('pointerdown',e=>{if(mode&&!busy&&!e.target.closest('#hud,#party')){const r=stage.getBoundingClientRect();sparkle(e.clientX-r.left,e.clientY-r.top,5);if(!e.target.closest('.spot,.pspot'))note(scale[Math.random()*8|0],0,.3,.08)}});
+stage.addEventListener('pointerdown',e=>{if(mode&&!busy&&!e.target.closest('#hud,#party')){const r=stage.getBoundingClientRect();if(!$('dark').hidden)shine(e.clientX-r.left,e.clientY-r.top);sparkle(e.clientX-r.left,e.clientY-r.top,5);if(!e.target.closest('.spot,.pspot'))note(scale[Math.random()*8|0],0,.3,.08)}});
 document.addEventListener('click',wake,true);
 
 $('easy').onclick=()=>{chime();start('easy')};
-$('hard').onclick=()=>{chime();start('hard')};
-$('back').onclick=$('stop').onclick=goHome;
-$('next').onclick=()=>{if(pic)return hide(pic);place=(place+1)%3;start(mode)};
+$('hard').onclick=()=>{chime();openMap()};
+const gem=on=>S(`<path d="${starD}" fill="${on?'#ffd23f':'#0b3c4640'}" stroke="${on?'#e09a00':'none'}" stroke-width="1"/>`,'-1 -1 26 26');
+const MP=[[15,10],[50,10],[85,10],[85,36],[50,36],[15,36],[15,62],[50,62],[85,62],[50,88]],ML=[[10,22],[30,22],[50,22],[70,22],[90,22],[90,74],[70,74],[50,74],[30,74],[10,74]];
+const road=a=>S(`<path d="M${a.map(q=>q.join(' ')).join('L')}" fill="none" stroke="#fff0b0" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`,'0 0 100 100','preserveAspectRatio="none"');
+const hue=['#58b352','#ff7a55','#1f8195','#5f9fd8','#ee6d9c'],lock=S(P('M5 10h14v11H5z','#fffdf4')+L('M8 10V7a4 4 0 0 1 8 0v3','#fffdf4',2.500),'0 0 24 24');
+const openMap=()=>{goHome();show('map');$('redo').textContent='Start all levels again';
+  const now=levels.findIndex((l,i)=>!stars[i]);
+  $('path').innerHTML=road(MP)+road(ML)+levels.map((l,i)=>{const shut=now>=0&&i>now;return`<button data-l="${i}" ${shut?'disabled':''} class="${i==now?'now':''}" aria-label="Level ${i+1}${shut?', locked':''}" style="--px:${MP[i][0]}%;--py:${MP[i][1]}%;--lx:${ML[i][0]}%;--ly:${ML[i][1]}%;--c:${hue[l.p]}"><b>${shut?lock:i+1}</b>${stars[i]?`<i>${[0,1,2].map(k=>gem(k<stars[i])).join('')}</i>`:''}</button>`}).join('')};
+const intro=i=>{goHome();lev=i;place=levels[i].p;paint();const e=$('intro').children;e[0].textContent='Level '+(i+1);e[1].innerHTML=beasts[levels[i].gold?GOLD:[7,8,3,4,0,6,2,5,9][i]].svg;e[2].textContent=levels[i].t;show('intro');say('Level '+(i+1)+'. '+levels[i].t)};
+$('path').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){chime();intro(+b.dataset.l)}};
+$('go').onclick=()=>{chime();start(levels[lev].easy?'easy':'hard',lev)};
+$('mapBack').onclick=()=>goHome();
+$('redo').onclick=()=>{if($('redo').textContent!='Tap again to clear your stars')return $('redo').textContent='Tap again to clear your stars';stars=[];try{localStorage.removeItem('fairylevels')}catch{}openMap()};
+stage.addEventListener('pointermove',e=>{if(!$('dark').hidden){const r=stage.getBoundingClientRect();shine(e.clientX-r.left,e.clientY-r.top)}});
+$('back').onclick=$('stop').onclick=()=>lev>=0?openMap():goHome();
+$('next').onclick=()=>{if(pic)return hide(pic);if(lev>=0)return lev==9?openMap():intro(lev+1);place=(place+1)%places.length;start(mode)};
 $('ask').onclick=()=>aim&&say('Find '+the(beasts[aim.b]));$('ask').style.pointerEvents='auto';
 const horn=()=>$('snd').innerHTML=S(P('M3 9v6h4l6 5V4L7 9z','#ff4f8b')+(on?L('M16.500 8.500q3 3.500 0 7M19 6q5 6 0 12','#123c46',2):L('M17 9l5 6M22 9l-5 6','#123c46',2.200)),'0 0 24 24');
-$('wand').onclick=()=>{if(busy)return;last=Date.now();note(1175,0,.3);note(1568,.1,.4);help(1800)};
+$('wand').onclick=()=>{if(busy)return;oops++;last=Date.now();note(1175,0,.3);note(1568,.1,.4);help(1800)};
 $('snd').onclick=()=>{on=!on;if(!on)try{speechSynthesis.cancel()}catch{}horn()};
 $('bookBtn').onclick=()=>{$('pages').innerHTML=beasts.map((b,i)=>{const h=b.own||book.includes(i);return`<button class="${h?'':'no'}" data-b="${i}"><i>${b.svg}</i>${h?esc(b.name):'Still hiding'}</button>`}).join('');show('book')};
 $('pages').onclick=e=>{const p=e.target.closest('button');if(!p)return;chime();if(+p.dataset.b>=BASE)return edit(p.dataset.b-BASE);say(p.className=='no'?'Still hiding!':beasts[p.dataset.b].name)};
@@ -307,7 +382,7 @@ const nooks=(img,n,f)=>{
   for(let gap=1.250;got.length<n&&gap>.3;gap-=.2)for(const a of all){if(got.length>=n)break;if(got.every(o=>Math.hypot(o.x-a.x,o.y-a.y)>z*gap))got.push(a)}
   return got.map(a=>({x:a.x/W,y:(a.y-z*.64)/H,s:z/W,soft:a.e<16,b:Math.max(.72,Math.min(1.050,.62+a.b/400))}))};
 const hide=async p=>{
-  reset();let img;try{img=await load(p.url)}catch{$('msg').textContent='That photo would not open. Please try another one.';return show('photo')}
+  reset();lev=-1;cfg={};let img;try{img=await load(p.url)}catch{$('msg').textContent='That photo would not open. Please try another one.';return show('photo')}
   pic=p;pic.img=img;mode=lvl;const n=mode=='easy'?3:5;deal(n);
   const at=nooks(img,n,mode=='easy'?.32:.21);cast.length=at.length;
   spots=at.map((a,i)=>({...a,cov:['photo'],who:cast[i]}));
@@ -334,7 +409,7 @@ const take=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
     $('msg').textContent='Take another one, or tap an old photo to play it again.';await hide(p)
   }catch{$('msg').textContent='That photo would not open. Please try another one.'}finally{URL.revokeObjectURL(u)}};
 $('cam').onchange=$('pic').onchange=take;
-$('toPhoto').onclick=()=>{chime();openPhoto()};$('again').onclick=openPhoto;$('photoBack').onclick=goHome;
+$('toPhoto').onclick=()=>{chime();openPhoto()};$('again').onclick=()=>lev>=0?intro(lev):openPhoto();$('photoBack').onclick=goHome;
 $('album').onclick=e=>{const b=e.target.closest('button');if(b)hide(shots[b.dataset.i])};
 $('wipe').onclick=async()=>{if($('wipe').textContent!='Tap again to clear them all')return $('wipe').textContent='Tap again to clear them all';try{await store('readwrite',o=>{o.clear()})}catch{}shots=[];album()};
 $('lvl').onclick=e=>{const b=e.target.closest('button');if(!b)return;lvl=b.dataset.l;for(const x of $('lvl').children)x.setAttribute('aria-pressed',x==b)};
