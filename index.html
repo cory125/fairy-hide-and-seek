@@ -138,11 +138,12 @@ h2{margin:0;font-size:clamp(34px,9.5cqw,56px);font-weight:800;line-height:1.05}
 #frame{position:absolute;left:50%;top:calc(138px + (100cqh - 156px)/2);transform:translate(-50%,-50%);width:min(100cqw - 24px,(100cqh - 156px)*var(--r));aspect-ratio:var(--r);background:#fff;box-shadow:0 0 0 7px #fffdf4,0 10px 0 7px #0b3c4655;border-radius:6px}
 #frame>img{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;pointer-events:none}
 .pspot{position:absolute;aspect-ratio:1}
-.pspot .pw{position:absolute;inset:0;clip-path:inset(-60% -40% 36% -40%);pointer-events:none}
-.pspot .pw svg{filter:brightness(var(--b))}
-.pspot.easy .pw svg{animation:peek 1.5s ease-in-out infinite alternate}
-.pspot .tuft{position:absolute;left:5%;top:46%;width:90%;height:30%;pointer-events:none}
-.pspot.out{pointer-events:none}.pspot.out .pw{clip-path:none;animation:pop .5s}.pspot.out .pw svg{filter:none}.pspot.out .tuft{display:none}
+.pspot{--c:44%}.pspot.hard{--c:48%}.pspot::before{content:"";position:absolute;inset:-12%}
+.pspot .pw{position:absolute;inset:0;clip-path:inset(-60% -40% var(--c) -40%);pointer-events:none}
+.pspot .pw svg{filter:brightness(var(--b)) saturate(.82);opacity:.94}.pspot.hard .pw svg{filter:brightness(var(--b)) saturate(.68);opacity:.86}
+.pspot.easy .pw svg{animation:nose 2.2s ease-in-out infinite alternate}@keyframes nose{0%,45%{transform:none}to{transform:translateY(-7%) rotate(3deg)}}
+.pspot .tuft{position:absolute;left:5%;top:calc(82% - var(--c));width:90%;height:30%;pointer-events:none}
+.pspot.out{pointer-events:none}.pspot.out .pw{clip-path:none;animation:pop .5s}.pspot.out .pw svg{filter:none;opacity:1}.pspot.out .tuft{display:none}
 .pspot.hint .pw{animation:shake .6s infinite}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 label.big{display:flex;align-items:center;cursor:pointer;position:relative}
@@ -360,7 +361,7 @@ const tick=()=>{later(()=>{
   if(!busy){
     const idle=Date.now()-last,hid=spots.filter(s=>s.who&&!s.who.got);
     if(mode=='hard'&&!pic){const s=hid[Math.random()*hid.length|0];s&&flash(s,'up',cfg.peek)}
-    if(idle>(mode=='easy'?5000:14000+Math.max(0,lev)*1500))help(1400)
+    if(idle>(mode=='easy'?(pic?7000:5000):pic?12000:14000+Math.max(0,lev)*1500))help(1400)
   }tick()},pic?1700:cfg.every)};
 const help=ms=>{const hid=spots.filter(s=>s.who&&!s.who.got),s=aim?hid.find(s=>s.who==aim):hid[0];if(s){if(cfg.dark&&!pic){const q=s.el.getBoundingClientRect(),o=stage.getBoundingClientRect();shine(q.left-o.left+q.width/2,q.top-o.top+q.height/2)}flash(s,'hint',ms);flash(s,'up',ms)}};
 const flash=(s,c,ms)=>{s.el.classList.add(c);later(()=>s.el.classList.remove(c),ms)};
@@ -428,21 +429,21 @@ $('shut').onclick=goHome;
 const tuft=S([20,45,70,130,155,180].map((x,i)=>E(x,34,24,9,i%2?'#3fae58':'#2c8f4e',i<3?62-i*18:-20-i*8)).join('')+E(100,46,92,14,'#2c8f4e')+flower(38,38,8,'#ff9dbd')+flower(100,30,9,'#fff')+flower(164,38,8,'#ffd23f'),'0 0 200 60','preserveAspectRatio="none"');
 const load=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u});
 /* look for level edges (table tops, fences, toys) that a friend can peek over */
-const nooks=(img,n,f)=>{
+const nooks=(img,n,f,v)=>{
   const W=100,H=Math.max(20,Math.round(W*img.naturalHeight/img.naturalWidth)),c=document.createElement('canvas');c.width=W;c.height=H;
   const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,W,H);const d=g.getImageData(0,0,W,H).data;
   const lum=(x,y)=>{const k=(y*W+x)*4;return d[k]*.3+d[k+1]*.59+d[k+2]*.11};
   const z=Math.round(Math.min(W,H)*f),all=[];
-  for(let y=Math.ceil(z*.64)+1;y<H-2&&y+z*.36<H;y+=1)for(let x=1;x+z<W-1;x+=2){
+  for(let y=Math.ceil(z*v)+1;y<H-2&&y+z*(1-v)<H;y+=1)for(let x=1;x+z<W-1;x+=2){
     let e=0,b=0,k=0;for(let i=Math.round(z*.15);i<z*.85;i++){e+=lum(x+i,y+1)-lum(x+i,y-2);b+=lum(x+i,y-3>0?y-3:0);k++}
     all.push({x,y,e:Math.abs(e/k),b:b/k,q:Math.min(70,Math.abs(e/k))+Math.random()*16})}
   all.sort((a,b)=>b.q-a.q);const got=[];
   for(let gap=1.250;got.length<n&&gap>.3;gap-=.2)for(const a of all){if(got.length>=n)break;if(got.every(o=>Math.hypot(o.x-a.x,o.y-a.y)>z*gap))got.push(a)}
-  return got.map(a=>({x:a.x/W,y:(a.y-z*.64)/H,s:z/W,soft:a.e<16,b:Math.max(.72,Math.min(1.050,.62+a.b/400))}))};
+  return got.map(a=>({x:a.x/W,y:(a.y-z*v)/H,s:z/W,soft:a.e<16,b:Math.max(.72,Math.min(1.050,.62+a.b/400))}))};
 const hide=async p=>{
   reset();lev=-1;cfg={};let img;try{img=await load(p.url)}catch{$('msg').textContent='That photo would not open. Please try another one.';return show('photo')}
   pic=p;pic.img=img;mode=lvl;const n=mode=='easy'?3:5;deal(n);
-  const at=nooks(img,n,mode=='easy'?.32:.21);cast.length=at.length;
+  const at=mode=='easy'?nooks(img,n,.25,.56):nooks(img,n,.19,.52);cast.length=at.length;
   spots=at.map((a,i)=>({...a,cov:['photo'],who:cast[i]}));
   $('spots').innerHTML=`<div id="frame" style="--r:${img.naturalWidth/img.naturalHeight}"><img alt="Your photo" src="${p.url}">${spots.map((s,i)=>`<button class="pspot ${mode}" data-i="${i}" aria-label="Hiding friend" style="left:${s.x*100}%;top:${s.y*100}%;width:${s.s*100}%;--b:${s.b};z-index:${1+Math.round(s.y*50)}"><div class="pw">${beasts[s.who.b].svg}</div>${s.soft?`<div class="tuft">${tuft}</div>`:''}</button>`).join('')}</div>`;
   spots.forEach((s,i)=>s.el=$('frame').children[i+1]);
