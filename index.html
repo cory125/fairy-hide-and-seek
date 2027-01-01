@@ -165,7 +165,9 @@ label.big:focus-within{outline:4px solid #fff;outline-offset:3px}
 #opts div{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;text-align:left}
 #opts p{margin:0;display:flex;flex-wrap:wrap;gap:8px}
 #opts button{width:44px;height:44px;border-radius:50%;border:4px solid #fff;font-weight:800;box-shadow:0 2px 0 #0b3c4644;background:var(--card)}
-#opts button svg{padding:3px}
+#opts .pic{background:#9ed3dc;width:58px;height:58px;border-radius:18px}#opts button svg{padding:3px;overflow:hidden}
+#tabs{flex:none;max-width:100%}#tabs button{padding-inline:clamp(10px,3.4cqw,22px);font-size:17px}
+.tw{animation:tw 1.4s ease-in-out infinite alternate}@keyframes tw{to{opacity:.15}}
 #opts [aria-pressed=true]{outline:4px solid var(--ink)}
 #nm{font:inherit;font-weight:800;font-size:20px;text-align:center;border:0;border-radius:99px;padding:13px 18px 9px;width:min(100%,300px);background:var(--card);color:var(--ink)}
 #pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;width:min(100%,760px)}
@@ -193,7 +195,7 @@ label.big:focus-within{outline:4px solid #fff;outline-offset:3px}
 <div id="album"></div>
 <p>Photos stay on this device. They are never sent anywhere.</p>
 <button id="wipe" class="plain" hidden>Clear my photos</button><button id="photoBack" class="big">Back</button></section>
-<section id="maker" hidden><h2>Make a fairy</h2><div id="look"></div><input id="nm" maxlength="16" placeholder="Fairy's name" aria-label="Fairy's name" autocomplete="off"><div id="opts"></div>
+<section id="maker" hidden><h2>Make a fairy</h2><div id="look"></div><input id="nm" maxlength="16" placeholder="Fairy's name" aria-label="Fairy's name" autocomplete="off"><div id="tabs" class="pick"></div><div id="opts"></div>
 <div class="row"><button id="keep" class="big">Save my fairy</button><button id="mix" class="big sun">Surprise me</button></div><div class="row"><button id="drop" class="plain">Remove this fairy</button><button id="makerBack" class="plain">Back</button></div></section>
 <section id="book" hidden><h2>My fairy book</h2><div id="pages"></div><button id="shut" class="big">Back</button></section>
 </main>
@@ -229,17 +231,55 @@ const beasts=[
 const GOLD=beasts.length-1;
 /* fairies the children design themselves, added after the built-in ones */
 const BASE=beasts.length,esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const heart=(x,y,z,f)=>`<path d="M0 8C-16-3-9-13 0-6 9-13 16-3 0 8z" fill="${f}" transform="translate(${x} ${y}) scale(${z})"/>`;
+const motif=f=>[[93,133],[109,140],[85,150],[101,155],[120,157],[75,169],[93,171],[111,170],[128,168]].map(([x,y])=>f(x,y)).join('');
+const glit=(c,z)=>motif((x,y)=>star(x,y,z,c)+C(x+7,y+4,1.500,c));
+const feet=b=>`<g transform="translate(91 188) scale(-1.25 1.25)">${b}</g><g transform="translate(109 188) scale(1.25)">${b}</g>`;
+const wand=(c,b)=>L('M141 162 164 108',c,5)+b+C(142,160,6,'var(--hand)');
 const kit={
 Skin:['#ffe3cf','#f6c9a0','#d99a6c','#a9683f','#6f4229'],
-Hair:['#ffd45e','#ff8a3d','#c8452f','#6b3b22','#2a1c22','#ff6fb0','#3aa7d8'],
-Dress:[['#ff6fa3','#ee4f88'],['#ffd23f','#f5b51f'],['#5bb8e8','#3a98d0'],['#5fcf8a','#3fb06d'],['#b18cf0','#9670dd'],['#ff7a55','#e85c38']],
-Wings:[['#ffc3dc','#fff'],['#b9ee9a','#f1ffd9'],['#a6e6f2','#fff'],['#ffe48a','#fffbe0'],['#dcc8ff','#fff']],
-Crown:[flower(66,44,9,'#fff')+flower(100,32,11,'#ff4f8b')+flower(134,44,9,'#fff'),L('M62 46Q100 22 138 46','#ffd23f',5)+star(100,28,1.300,'#ffd23f'),P('M70 44l-4-30 18 14 16-20 16 20 18-14-4 30q-30-14-60 0z','#ffd23f')+C(100,30,5,'#ff4f8b'),E(82,33,17,8,'#4fb650',20)+E(118,33,17,8,'#4fb650',-20)+flower(100,33,9,'#ff8a4a')],
-Style:['long','buns','plaits']};
-const hairX=[()=>'',h=>C(48,60,20,h)+C(152,60,20,h),h=>[40,160].map(x=>C(x,104,13,h)+C(x-(x<99?3:-3),126,11,h)+C(x-(x<99?4:-4),144,8,h)).join('')];
-const draw=o=>{const sk=kit.Skin[o.Skin],h=kit.Hair[o.Hair];return S(girl(sk,h,dress(...kit.Dress[o.Dress],sk)+hairX[o.Style](h),wings(...kit.Wings[o.Wings]),kit.Crown[o.Crown]))};
+Hair:['#ffd45e','#ff8a3d','#c8452f','#6b3b22','#2a1c22','#ff6fb0','#3aa7d8','#b79af2','#6fd3b0','#f4f1ea'],
+Dress:[['#ff6fa3','#ee4f88'],['#ffd23f','#f5b51f'],['#5bb8e8','#3a98d0'],['#5fcf8a','#3fb06d'],['#b18cf0','#9670dd'],['#ff7a55','#e85c38'],['#ffffff','#dbe6f3'],['#3b55b5','#2c4192'],['#bfeaf7','#9ad7ec']],
+Wings:[['#ffc3dc','#fff'],['#b9ee9a','#f1ffd9'],['#a6e6f2','#fff'],['#ffe48a','#fffbe0'],['#dcc8ff','#fff'],['#ff9d8a','#ffe1d6'],['#dff7ff','#ffffff']],
+Crown:[flower(66,44,9,'#fff')+flower(100,32,11,'#ff4f8b')+flower(134,44,9,'#fff'),L('M62 46Q100 22 138 46','#ffd23f',5)+star(100,28,1.300,'#ffd23f'),P('M70 44l-4-30 18 14 16-20 16 20 18-14-4 30q-30-14-60 0z','#ffd23f')+C(100,30,5,'#ff4f8b'),E(82,33,17,8,'#4fb650',20)+E(118,33,17,8,'#4fb650',-20)+flower(100,33,9,'#ff8a4a'),
+/* glass tiara */ P('M66 46q34-18 68 0l4-20-16 8-10-16-12 12-12-12-10 16-16-8z','#c9f1ff','opacity=".9"')+L('M66 46q34-18 68 0','#fff',4)+C(100,30,5,'#7fd6f5')+C(78,36,3,'#fff')+C(122,36,3,'#fff'),
+/* bunny ears */ [-1,1].map(k=>E(100+k*24,12,12,30,'#fff',k*12)+E(100+k*24,14,6,21,'#ff9fc0',k*12)).join(''),
+/* bow */ P('M100 34Q70 8 64 24t36 14q30 2 36-14T100 34z','#ff4f8b')+C(100,35,8,'#d92e6c')],
+Style:['long','buns','plaits','curls','ponytail'],
+Pattern:['',glit('#fff',.45),glit('#ffd23f',.5),motif((x,y)=>heart(x,y,.55,'#ff4f8b')),motif((x,y)=>C(x,y,4.500,'#fff')),motif((x,y)=>flower(x,y,4,'#fff')),['#ff5f7e','#ffb13d','#ffe14d','#5fd08a','#4fb8ee'].map((c,i)=>{const y=140+i*8,w=14+28*(y-122)/58;return`<path d="M${100-w} ${y}h${2*w}" stroke="${c}" stroke-width="8"/>`}).join('')],
+Shoes:['',
+/* glass slippers */ feet(P('M-7-7h9q3 7 14 8 4 6-2 7H3l-5-3-2 4h-4z','#bdf0ff','stroke="#fff" stroke-width="2" opacity=".92"')+star(9,-1,.45,'#fff')),
+/* sparkly red */ feet(P('M-7-7h9q3 7 14 8 4 7-2 7H-7z','#f0304f')+star(8,4,.4,'#ffd9df')+star(-2,2,.3,'#fff')),
+/* gold */ feet(P('M-7-7h9q3 7 14 8 4 7-2 7H-7z','#ffc62e')+star(8,4,.4,'#fff')),
+/* boots */ feet(P('M-8-16H5v11q9 2 12 8 1 6-4 6H-8z','#8b5cd6')+P('M-9-18H6v5H-9z','#ffd23f')),
+/* ballet */ feet(P('M-7-4h10q12 2 12 8 0 4-5 4H-7z','#ff9dc4')+L('M-6-5 4-11M-6-11 4-5','#ff9dc4',2.500)),
+/* rain boots */ feet(P('M-8-16H5v11q9 2 12 8 1 6-4 6H-8z','#3fc07a')+C(-2,-8,2.500,'#fff')+C(6,2,2.500,'#fff'))],
+Wand:['',
+wand('#ffd23f',star(164,104,1.500,'#ffd23f')+star(164,104,.7,'#fff')),
+wand('#ff9dc4',heart(164,104,1.700,'#ff4f8b')+C(158,99,3,'#ffd0e0')),
+wand('#dff7ff',P('M164 86l13 16-13 20-13-20z','#aeeaff','stroke="#fff" stroke-width="2"')+P('M164 86l5 16-5 20-5-20z','#fff','opacity=".7"')),
+wand('#8a6fd8',P('M170 86a18 18 0 1 0 8 28 16 16 0 0 1-8-28z','#ffe27a')),
+wand('#5cb85a',flower(164,104,12,'#ff8fb8')),
+wand('#fff',['#ff5f7e','#ffb13d','#5fd08a','#4fb8ee'].map((c,i)=>L(`M164 104q${14+i*3} ${-8+i*9} ${24-i*3} ${14+i*8}`,c,3.500)).join('')+star(164,104,1.300,'#ff9dc4'))],
+Extra:['',
+[81,119].map(x=>`<circle cx="${x}" cy="88" r="14" fill="#ffffff55" stroke="#ff4f8b" stroke-width="4"/>`).join('')+L('M95 87q5-3 10 0','#ff4f8b',4),
+[[68,96],[74,101],[66,104],[132,96],[126,101],[134,104]].map(([x,y])=>C(x,y,2,'#b5643c')).join(''),
+star(66,102,.7,'#ffd23f')+star(134,102,.7,'#ffd23f'),
+L('M84 122q16 16 32 0','#ffd23f',3)+heart(100,134,.75,'#ff4f8b'),
+L('M84 122q16 14 32 0','#fff',4)+[86,93,100,107,114].map((x,i)=>C(x,[125,129,131,129,125][i],3.500,'#fdf6ee')).join('')+C(100,136,5,'#7fd6f5')],
+Friend:['',
+E(18,142,10,13,'#ffa02e',-25)+E(36,142,10,13,'#ffa02e',25)+E(20,157,7,8,'#ffd23f',20)+E(34,157,7,8,'#ffd23f',-20)+L('M27 136v24M27 136l-5-8M27 136l5-8','#4a2b22',3),
+C(27,148,15,'#ef4444')+P('M14 141a15 15 0 0 1 26 0z','#2b2140')+L('M27 142v20','#2b2140',2.500)+[[20,148],[34,148],[22,157],[32,157]].map(([x,y])=>C(x,y,2.800,'#2b2140')).join('')+C(23,137,2,'#fff')+C(31,137,2,'#fff'),
+E(27,150,15,13,'#5bb8e8')+E(38,151,8,6,'#3a98d0',30)+C(20,142,10,'#5bb8e8')+C(17,140,2.500,'#2b2140')+P('M11 142l-8 3 8 3z','#ffb13d'),
+star(27,148,1.500,'#ffe14d')+C(23,147,2,'#2b2140')+C(31,147,2,'#2b2140')+L('M24 152q3 3 6 0','#2b2140',1.800),
+[-1,1].map(k=>E(27+k*6,133,4,10,'#fff',k*10)).join('')+C(27,150,13,'#fff')+C(22,148,2,'#2b2140')+C(32,148,2,'#2b2140')+C(27,153,2,'#ff8fb8')],
+Sparkle:['',...[['#ffd23f'],['#fff','#bff0ff'],['#ff8fb8','#ffd0e0'],['#ff5f7e','#ffd23f','#5fd08a','#4fb8ee','#b18cf0']].map(cs=>[[22,34,.9],[178,40,.8],[8,104,.7],[192,84,.6],[40,186,.8],[168,182,.9],[60,8,.6],[142,6,.7],[186,146,.6]].map(([x,y,z],i)=>`<g class="tw" style="animation-delay:-${i*.37}s">${star(x,y,z,cs[i%cs.length])}</g>`).join(''))]};
+const hairX=[()=>'',h=>C(48,60,20,h)+C(152,60,20,h),h=>[40,160].map(x=>C(x,104,13,h)+C(x-(x<99?3:-3),126,11,h)+C(x-(x<99?4:-4),144,8,h)).join(''),h=>[-1,1].map(k=>C(100+k*50,62,15,h)+C(100+k*56,84,15,h)+C(100+k*53,106,15,h)+C(100+k*44,124,12,h)).join(''),h=>P('M138 44q40-10 42 30 0 30-18 44 4-34-24-46z',h)+C(142,50,8,'#ffd23f')];
+const old=o=>{for(const k in kit)if(!(o[k] in kit[k]))o[k]=0;return o};
+const draw=q=>{const o=old({...q}),sk=kit.Skin[o.Skin],h=kit.Hair[o.Hair],g=k=>kit[k][o[k]];
+  return S(girl(sk,h,dress(...g('Dress'),sk)+g('Pattern')+g('Shoes')+hairX[o.Style](h),wings(...g('Wings')),g('Extra')+g('Crown')+g('Friend')+g('Wand').replace('var(--hand)',sk)+g('Sparkle')))};
 let mine=[];
-try{const m=JSON.parse(localStorage.getItem('fairymine'));if(Array.isArray(m))mine=m.filter(o=>o&&Object.keys(kit).every(k=>kit[k][o[k]]))}catch{}
+try{const m=JSON.parse(localStorage.getItem('fairymine'));if(Array.isArray(m))mine=m.filter(o=>o&&typeof o=='object').map(old)}catch{}
 const join=()=>{beasts.length=BASE;for(const o of mine)beasts.push({name:o.name||'My fairy',svg:draw(o),own:true})};join();
 
 const blob=(a,b,c)=>[[48,142,34],[80,122,34],[122,122,34],[154,142,34],[100,138,46]].map(q=>C(...q,a)).join('')+P('M14 150q86 34 172 0v22q0 18-18 18H32q-18 0-18-18z',a)+[[66,118,18],[112,112,20],[44,140,14],[146,136,15]].map(q=>C(...q,b)).join('')+P('M14 160q86 34 172 0v12q0 18-18 18H32q-18 0-18-18z',c);
@@ -476,9 +516,16 @@ $('lvl').onclick=e=>{const b=e.target.closest('button');if(!b)return;lvl=b.datas
 /* ---- fairy maker ---- */
 let draft=null,slot=-1;
 const chance=()=>Object.fromEntries(Object.keys(kit).map(k=>[k,Math.random()*kit[k].length|0]));
+const tabs={Hair:['Hair','Style','Crown'],Face:['Skin','Extra'],Clothes:['Dress','Pattern','Shoes'],Magic:['Wings','Wand','Sparkle','Friend']};let tab='Hair';
+const none=S(L('M6 18 18 6','#b98a9b',2.500)+'<circle cx="12" cy="12" r="9" fill="none" stroke="#b98a9b" stroke-width="2.5"/>','0 0 24 24');
+const icon=(k,v,i)=>{const o=draft,sk=kit.Skin[o.Skin],h=kit.Hair[o.Hair],d=kit.Dress[o.Dress];
+  return v===''?none:k=='Crown'?S(v,'50 -16 100 76'):k=='Style'?S(E(100,96,54,58,h)+hairX[i](h)+C(100,86,38,sk)+P('M56 82C54 42 80 30 101 31s46 10 43 51C132 76 122 66 116 54 104 70 78 74 56 82z',h),'15 20 170 140')
+  :k=='Pattern'?S(dress(...d,sk)+v,'52 112 96 76'):k=='Shoes'?S(v,'66 160 68 42'):k=='Wand'?S(v.replace('var(--hand)',sk),'132 80 62 88'):k=='Extra'?S(C(100,82,42,sk)+(i>3?'':face(88))+v,i>3?'74 112 52 34':'54 44 92 84'):k=='Friend'?S(v,'2 122 50 46'):k=='Sparkle'?S(star(60,110,4,v.match(/fill="(#\w+)"/)[1])+star(140,60,2.500,v.match(/fill="(#\w+)"/g).at(1).slice(6,-1)),'0 0 200 180'):''};
 const dress2=()=>{$('look').innerHTML=draw(draft);
-  $('opts').innerHTML=Object.keys(kit).map(k=>`<div>${k}<p>${kit[k].map((v,i)=>`<button data-k="${k}" data-v="${i}" aria-label="${k} ${i+1}" aria-pressed="${draft[k]==i}" ${k=='Crown'||k=='Style'?'':`style="background:${Array.isArray(v)?v[0]:v}"`}>${k=='Crown'?S(v,'50 -10 100 70'):k=='Style'?S(E(100,96,54,58,'#6b3b22')+hairX[i]('#6b3b22')+C(100,86,38,'#f6c9a0')+P('M56 82C54 42 80 30 101 31s46 10 43 51C132 76 122 66 116 54 104 70 78 74 56 82z','#6b3b22'),'15 20 170 140'):''}</button>`).join('')}</p></div>`).join('')};
-const edit=i=>{slot=i;draft=mine[i]?{...mine[i]}:chance();$('nm').value=draft.name||'';$('drop').hidden=!mine[i];dress2();show('maker');$('maker').scrollTop=0};
+  $('tabs').innerHTML=Object.keys(tabs).map(t=>`<button data-t="${t}" aria-pressed="${t==tab}">${t}</button>`).join('');
+  $('opts').innerHTML=tabs[tab].map(k=>`<div>${k}<p>${kit[k].map((v,i)=>{const col=['Skin','Hair','Dress','Wings'].includes(k);return`<button data-k="${k}" data-v="${i}" aria-label="${v===''?'No '+k.toLowerCase():k+' '+(i+1)}" aria-pressed="${draft[k]==i}" class="${col?'':'pic'}" ${col?`style="background:${Array.isArray(v)?v[0]:v}"`:''}>${col?'':icon(k,v,i)}</button>`}).join('')}</p></div>`).join('')};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;dress2();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true});note(880,0,.2)};
+const edit=i=>{slot=i;draft=mine[i]?{...mine[i]}:chance();tab='Hair';$('nm').value=draft.name||'';$('drop').hidden=!mine[i];dress2();show('maker');$('maker').scrollTop=0};
 $('toMaker').onclick=()=>{chime();edit(-1)};$('makerBack').onclick=()=>{draft=null;goHome()};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;draft[k]=+v;dress2();$('opts').querySelector(`[data-k="${k}"][data-v="${v}"]`).focus({preventScroll:true});note(scale[v%8],0,.25)};
 $('mix').onclick=()=>{draft=chance();dress2();chime()};
@@ -486,7 +533,7 @@ const saveMine=()=>{try{localStorage.setItem('fairymine',JSON.stringify(mine))}c
 $('keep').onclick=()=>{draft.name=$('nm').value.trim().slice(0,16);if(mine[slot])mine[slot]=draft;else mine.push(draft);const n=draft.name;saveMine();$('bookBtn').onclick();chime();say((n||'Your fairy')+' has joined the game!')};
 $('drop').onclick=()=>{mine.splice(slot,1);saveMine();$('bookBtn').onclick()};
 $('toPhoto').firstChild.innerHTML=S(P('M70 46h60l12 22h34q14 0 14 14v84q0 14-14 14H24q-14 0-14-14V82q0-14 14-14h34z','#0f6d7c')+C(100,120,42,'#fff')+C(100,120,32,'#5fcfe0')+star(100,120,2,'#ffd23f')+E(160,88,10,7,'#ff4f8b'));
-$('toMaker').firstChild.innerHTML=draw({Skin:1,Hair:5,Dress:4,Wings:3,Crown:2,Style:2});
+$('toMaker').firstChild.innerHTML=draw({Skin:1,Hair:5,Dress:4,Wings:3,Crown:2,Style:2,Pattern:1,Shoes:1,Wand:1});
 
 $('land').innerHTML=land;horn();paint();
 $('flies').innerHTML=[[12,30],[82,26],[50,48],[20,66],[88,62]].map(([x,y],i)=>`<div class="fly" style="left:${x}%;top:${y}%;animation-delay:-${i*1.300}s"></div>`).join('');
