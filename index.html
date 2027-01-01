@@ -52,6 +52,7 @@ h1{margin:0;font-weight:800;font-size:clamp(38px,11cqw,68px);line-height:1;text-
 <main id="stage" data-p="0">
 <div id="sky"></div><div id="land"></div><div id="flies"></div>
 <section id="home">
+<button id="toVoice" aria-label="Choose the voice"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H11l-5 5v-5H3z" fill="#ff4f8b"/><path d="M8 8v4M12 7v6M16 8v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
 <h1>Fairy hide <br>and seek</h1>
 <div id="hero"></div>
 <div id="modes">
@@ -98,7 +99,7 @@ h1{margin:0;font-weight:800;font-size:clamp(38px,11cqw,68px);line-height:1;text-
 @keyframes shake{20%{transform:rotate(-7deg)}50%{transform:rotate(6deg) scale(1.05)}75%{transform:rotate(-4deg)}}
 .star{position:absolute;z-index:70;width:22px;height:22px;margin:-11px;pointer-events:none;animation:burst .8s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.2);opacity:0}}
-#hello,#party,#book,#photo,#maker,#map,#intro,#where,#share{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 16px;text-align:center}
+#hello,#party,#book,#photo,#maker,#map,#intro,#where,#share,#voice{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 16px;text-align:center}
 #hello{background:#0b3c4699;color:#fff;font-weight:800;font-size:clamp(32px,9cqw,54px);line-height:1.05}
 #hello div{width:min(74cqw,52cqh);aspect-ratio:1;animation:pop .5s cubic-bezier(.3,1.7,.6,1)}
 @keyframes pop{from{transform:scale(.2) rotate(-20deg)}}
@@ -113,6 +114,10 @@ h2{margin:0;font-size:clamp(34px,9.5cqw,56px);font-weight:800;line-height:1.05}
 #photo{background:#8fe0d6}
 #map{background:#7fcf9a;justify-content:flex-start;overflow-y:auto}#map>*{flex:none}
 #intro{background:#0f6d7c;color:#fff}#intro>div{height:min(56cqw,34cqh);aspect-ratio:1}#intro p{margin:0;font-size:clamp(21px,5.8cqw,28px);max-width:17em;line-height:1.2}
+#toVoice{position:absolute;right:12px;top:12px;width:48px;height:48px;border-radius:50%;background:var(--card);padding:11px;box-shadow:0 4px 0 #0b3c4655;z-index:3}
+#voice{background:#ffc4d8;justify-content:flex-start;overflow-y:auto}#voice>*{flex:none}#voice p{margin:0;max-width:26em}
+#vlist{display:grid;gap:10px;width:min(100%,420px)}#vlist button{background:var(--card);border-radius:22px;padding:13px 18px 10px;min-height:56px;font-size:19px;font-weight:800;box-shadow:0 4px 0 #d98aa6;text-align:left}#vlist small{display:block;font-size:14px;font-weight:600}
+#vlist [aria-pressed=true]{outline:4px solid var(--ink)}
 #home .row{flex-wrap:nowrap}#home .big{padding-inline:20px}
 #share{background:#0f6d7c;color:#fff;justify-content:safe center;overflow-y:auto}#share>*{flex:none}
 #share>svg{width:min(66cqw,42cqh);height:auto;border-radius:18px}
@@ -183,6 +188,7 @@ label.big:focus-within{outline:4px solid #fff;outline-offset:3px}
 </div>
 <section id="hello" hidden></section>
 <section id="map" hidden><h2>Fairy levels</h2><div id="path"></div><button id="mapBack" class="big">Back</button><button id="redo" class="plain">Start all levels again</button></section>
+<section id="voice" hidden><h2>Storyteller voice</h2><p>Tap a voice to hear it. The softest British one on this device is at the top.</p><div id="vlist"></div><button id="voiceBack" class="big">Done</button></section>
 <section id="share" hidden><h2>Share the game</h2><svg viewBox="-2 -2 37 37" role="img" aria-label="QR code for https://cory125.github.io/fairy-hide-and-seek/" shape-rendering="crispEdges"><path fill="#fff" d="M-2-2h37v37h-37z"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM30 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM30 15h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM29 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM2 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM25 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM28 30h1v1h-1z"/></svg><p id="url">https://cory125.github.io/fairy-hide-and-seek/</p><div class="row"><button id="copy" class="big sun">Copy link</button><button id="send" class="big" hidden>Send link</button></div><p id="told" role="status"></p><button id="shareBack" class="plain">Back</button></section>
 <section id="where" hidden><h2>Where shall we look?</h2><div id="spotsList"></div><button id="whereBack" class="big">Back</button></section>
 <section id="intro" hidden><h2></h2><div></div><p></p><button id="go" class="big sun">Go!</button></section>
@@ -360,7 +366,18 @@ const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();a
 const note=(f,t=0,d=.35,v=.13,ty='sine')=>{if(!on||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.02);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)};
 const scale=[523,587,659,784,880,1047,1175,1319];
 const chime=()=>[0,2,4,7].forEach((k,i)=>note(scale[k],i*.09));
-const say=t=>{try{if(!on)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;u.pitch=1.25;u.lang='en-AU';speechSynthesis.speak(u)}catch{}};
+/* voice: the warmest British woman this device has, or the one picked on the voice screen */
+const BEST=['sonia','serena','libby','maisie','kate','stephanie','martha','fiona','hazel','susan','female','gba','gbc','fis','gbg'],MEN=/daniel|arthur|oliver|george|ryan|thomas|gordon|rishi|noah|ollie|elliot|ethan|alfie|\bmale|gbb|gbd|rjs|albert|fred|ralph|junior|grandpa|eddy|reed|rocko/i,ODD=/bad news|good news|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|grandma|flo\b|sandy|shelley/i;
+let voices=[],chosen='';try{chosen=localStorage.getItem('fairyvoice')||''}catch{}
+const rank=v=>{const n=v.name.toLowerCase(),k=BEST.findIndex(b=>n.includes(b)),l=v.lang.replace('_','-').toLowerCase();return(l=='en-gb'?100:/en-(au|ie|nz|za)/.test(l)?40:0)+(k<0?0:30-k)+(/natural|premium/.test(n)?50:/enhanced|neural|google|siri/.test(n)?25:0)-(MEN.test(n)?90:0)-(ODD.test(n)?200:0)};
+const findVoices=()=>{try{voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).map(v=>[rank(v),v]).filter(a=>a[0]>-50).sort((a,b)=>b[0]-a[0]).map(a=>a[1])}catch{}};
+findVoices();try{speechSynthesis.addEventListener('voiceschanged',()=>{findVoices();if(!$('voice').hidden)listVoices()})}catch{}
+let saying=[];
+const say=(t,force)=>{try{if(!on&&!force)return;if(!voices.length)findVoices();speechSynthesis.cancel();
+  const v=voices.find(v=>v.voiceURI==chosen)||voices[0];
+  saying=t.split(/(?<=[.!?]) /).map(p=>{const u=new SpeechSynthesisUtterance(p);if(v)u.voice=v;u.lang=v?v.lang.replace('_','-'):'en-GB';u.rate=.9;u.pitch=1.04;u.volume=.9;return u});
+  for(const u of saying)speechSynthesis.speak(u)}catch{}};
+const any=(...a)=>a[Math.random()*a.length|0];
 
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let pic=null,lvl='easy',mode='',place=0,cast=[],spots=[],aim=null,busy=false,last=0,timers=[],book=[];
@@ -370,12 +387,12 @@ const the=b=>b.own?b.name:'the '+b.name.toLowerCase();
 
 const paint=()=>{stage.dataset.p=place;$('sky').innerHTML=S(places[place].sky,'0 0 1000 400','preserveAspectRatio="xMidYMax slice"')};
 const sparkle=(x,y,n=9)=>{for(let i=0;i<n;i++){const e=document.createElement('div'),a=i/n*6.283;e.className='star';e.style.cssText=`left:${x}px;top:${y}px;--x:${Math.cos(a)*90}px;--y:${Math.sin(a)*90}px`;e.innerHTML=S(`<path d="${starD}" fill="${['#ffd23f','#ff4f8b','#fff'][i%3]}"/>`,'0 0 24 24');stage.append(e);setTimeout(()=>e.remove(),800)}};
-const show=id=>{for(const i of['home','hello','party','book','photo','maker','map','intro','where','share'])$(i).hidden=i!=id;$('hud').hidden=id!='game'};
+const show=id=>{for(const i of['home','hello','party','book','photo','maker','map','intro','where','share','voice'])$(i).hidden=i!=id;$('hud').hidden=id!='game'};
 const reset=()=>{$('dark').hidden=true;stage.classList.remove('night');timers.forEach(clearTimeout);timers=[];busy=false};
 const goHome=()=>{reset();mode='';pic=null;lev=-1;$('spots').innerHTML='';show('home')};
 
 const tray=()=>{$('tray').innerHTML=cast.map(c=>`<div class="${c.got?'got':''}">${beasts[c.b].svg}</div>`).join('')};
-const askNext=()=>{aim=mode=='hard'&&!pic&&!cfg.any?cast.find(c=>!c.got):null;$('ask').hidden=!aim&&lev<0;if(lev>=0&&!aim)$('ask').textContent='Level '+(lev+1);if(aim){const b=beasts[aim.b];$('ask').innerHTML=`<div>${b.svg}</div><span>Find ${esc(the(b))}</span>`;say('Can you find '+the(b)+'?')}};
+const askNext=()=>{aim=mode=='hard'&&!pic&&!cfg.any?cast.find(c=>!c.got):null;$('ask').hidden=!aim&&lev<0;if(lev>=0&&!aim)$('ask').textContent='Level '+(lev+1);if(aim){const b=beasts[aim.b];$('ask').innerHTML=`<div>${b.svg}</div><span>Find ${esc(the(b))}</span>`;say(any(`Can you find ${the(b)}?`,`Now, where is ${the(b)} hiding?`,`Let's look for ${the(b)}.`))}};
 /* up to two of their own fairies, then friends not found yet, so the book fills up */
 const deal=n=>{const all=mix(beasts.keys());cast=mix([...all.filter(i=>i>=BASE).slice(0,2),...all.filter(i=>i<GOLD&&!book.includes(i)),...all.filter(i=>i<GOLD&&book.includes(i))].slice(0,n)).map(b=>({b,got:false}))};
 const start=(m,l=-1)=>{
@@ -388,7 +405,7 @@ const start=(m,l=-1)=>{
   spots.forEach((s,i)=>s.el=$('spots').children[i]);
   if(cfg.dark){$('dark').hidden=false;stage.classList.add('night');shine(stage.clientWidth/2,stage.clientHeight*.55)}
   tray();last=Date.now();
-  if(m=='easy'||cfg.any)say('Who is hiding? Tap to find them!');
+  if(m=='easy'||cfg.any)say(any('Ooh, who is hiding? Tap to find them.','Hello, sweetheart! Shall we find some friends?','Somebody is hiding. Can you see them?'));
   askNext();tick();if(cfg.swap)swapping()};
 const shine=(x,y)=>{$('dark').style.setProperty('--mx',x+'px');$('dark').style.setProperty('--my',y+'px')};
 /* one friend sneaks to another free or taken spot; both covers wiggle as a clue */
@@ -409,7 +426,7 @@ const flash=(s,c,ms)=>{s.el.classList.add(c);later(()=>s.el.classList.remove(c),
 const found=s=>{
   busy=true;s.who.got=true;s.el.classList.add(pic?'out':'gone');
   const b=beasts[s.who.b];if(s.who.b<BASE&&!book.includes(s.who.b)){book.push(s.who.b);try{localStorage.setItem('fairybook',JSON.stringify(book))}catch{}}
-  chime();say('You found '+the(b)+'!');
+  chime();say(any(`Oh, well done! You found ${the(b)}.`,`Lovely! There's ${the(b)}.`,`Clever you! You found ${the(b)}.`,`Oh, look! It's ${the(b)}.`,`Hooray! You spotted ${the(b)}.`));
   $('hello').innerHTML=`<div>${b.svg}</div>${esc(b.name)}!`;$('hello').hidden=false;
   sparkle(stage.clientWidth/2,stage.clientHeight/2,14);tray();
   later(()=>{$('hello').hidden=true;busy=false;last=Date.now();cast.every(c=>c.got)?party():askNext()},lev<0?2000:1500)};
@@ -419,7 +436,7 @@ const party=()=>{reset();if(pic)develop();for(const i of['shot','hold','again'])
     $('party').firstChild.textContent=lev==9?'You finished every level!':`Level ${lev+1} done!`;
     $('won').innerHTML=[0,1,2].map(i=>gem(i<k)).join('');$('next').textContent=lev==9?'Level map':'Next level';$('again').textContent='Play this level again';$('again').hidden=false}
   show('party');$('spots').innerHTML='';$('gang').innerHTML=cast.map(c=>`<div>${beasts[c.b].svg}</div>`).join('');
-  scale.forEach((f,i)=>note(f,i*.1,.5));say(lev==9?'Hooray! You finished every level! You are a fairy finding star!':lev>=0?'Hooray! Level '+(lev+1)+' done!':'Hooray! You found them all!');
+  scale.forEach((f,i)=>note(f,i*.1,.5));say(lev==9?'Oh, how wonderful! You finished every level. You are a fairy finding star!':lev>=0?'Well done, you! That was level '+(lev+1)+'.':'Well done, darling! You found them all.');
   for(let i=0;i<7;i++)later(()=>sparkle(Math.random()*stage.clientWidth,Math.random()*stage.clientHeight*.7,10),i*350)};
 
 $('spots').addEventListener('click',e=>{
@@ -427,7 +444,7 @@ $('spots').addEventListener('click',e=>{
   const s=spots[el.dataset.i],w=s.who&&!s.who.got?s.who:null;last=Date.now();
   if(w&&(pic||mode=='easy'||cfg.any||w==aim))return found(s);oops++;
   el.classList.remove('shake');void el.offsetWidth;flash(s,'shake',500);
-  if(w){flash(s,'hi',1100);note(392,0,.2);note(494,.12,.3);say("Peekaboo! That's "+the(beasts[w.b])+'.')}
+  if(w){flash(s,'hi',1100);note(392,0,.2);note(494,.12,.3);say(any(`Peekaboo! That's ${the(beasts[w.b])}. Keep looking.`,`Oh, hello! That's ${the(beasts[w.b])}. Try another one.`))}
   else{note(330,0,.18,.1,'triangle');note(262,.12,.25,.1,'triangle')}});
 stage.addEventListener('pointerdown',e=>{if(mode&&!busy&&!e.target.closest('#hud,#party')){const r=stage.getBoundingClientRect();if(!$('dark').hidden)shine(e.clientX-r.left,e.clientY-r.top);sparkle(e.clientX-r.left,e.clientY-r.top,5);if(!e.target.closest('.spot,.pspot'))note(scale[Math.random()*8|0],0,.3,.08)}});
 document.addEventListener('click',wake,true);
@@ -438,6 +455,11 @@ $('spotsList').onclick=e=>{const b=e.target.closest('button');if(b){chime();plac
 const LINK='https://cory125.github.io/fairy-hide-and-seek/',tell=t=>$('told').textContent=t;
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(LINK);tell('Link copied. Paste it into a message.')}catch{getSelection().selectAllChildren($('url'));tell('Press and hold the link to copy it.')}};
 $('send').hidden=!navigator.share;$('send').onclick=async()=>{try{await navigator.share({title:'Fairy hide and seek',url:LINK})}catch(e){if(e.name!='AbortError')tell('Use Copy link instead.')}};
+const WHERE={gb:'British',au:'Australian',ie:'Irish',nz:'New Zealand',za:'South African',us:'American',in:'Indian',ca:'Canadian'};
+const listVoices=()=>{const top=voices.slice(0,8),now=voices.find(v=>v.voiceURI==chosen)||voices[0];
+  $('vlist').innerHTML=top.length?top.map((v,i)=>`<button data-i="${i}" aria-pressed="${v==now}">${esc(v.name.replace(/Microsoft |Google | Online|\(.*?\)| - .*/g,'').trim()||'Voice '+(i+1))}<small>${WHERE[v.lang.slice(-2).toLowerCase()]||'English'}</small></button>`).join(''):'<p>This device has not shared its voices with the game, so it will use its own.</p>';
+  $('vlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=top[b.dataset.i];chosen=v.voiceURI;try{localStorage.setItem('fairyvoice',chosen)}catch{}for(const x of $('vlist').children)x.setAttribute('aria-pressed',x==b);say("Hello, darling! Shall we go and find some fairies?",1)}};
+$('toVoice').onclick=()=>{findVoices();listVoices();show('voice')};$('voiceBack').onclick=()=>goHome();
 $('toShare').onclick=()=>{tell('');show('share')};$('shareBack').onclick=()=>goHome();
 $('whereBack').onclick=()=>goHome();
 $('hard').onclick=()=>{chime();openMap()};
@@ -487,7 +509,7 @@ const hide=async p=>{
   spots=at.map((a,i)=>({...a,cov:['photo'],who:cast[i]}));
   $('spots').innerHTML=`<div id="frame" style="--r:${img.naturalWidth/img.naturalHeight}"><img alt="Your photo" src="${p.url}">${spots.map((s,i)=>`<button class="pspot ${mode}" data-i="${i}" aria-label="Hiding friend" style="left:${s.x*100}%;top:${s.y*100}%;width:${s.s*100}%;--b:${s.b};z-index:${1+Math.round(s.y*50)}"><div class="pw">${beasts[s.who.b].svg}</div>${s.soft?`<div class="tuft">${tuft}</div>`:''}</button>`).join('')}</div>`;
   spots.forEach((s,i)=>s.el=$('frame').children[i+1]);
-  show('game');tray();askNext();last=Date.now();say('Who is hiding in your photo?');tick()};
+  show('game');tray();askNext();last=Date.now();say(any('What a lovely photo! Who is hiding in it?','Ooh, lovely! Can you see anyone hiding?'));tick()};
 /* paint the finished picture so it can be saved */
 const develop=async()=>{const p=pic,list=spots.map(s=>({...s}));$('shot').src=p.url;
   try{const c=document.createElement('canvas'),W=c.width=p.img.naturalWidth,H=c.height=p.img.naturalHeight,g=c.getContext('2d');g.drawImage(p.img,0,0,W,H);
