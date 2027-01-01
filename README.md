@@ -8,3 +8,7 @@ A tap-to-find game for young children.
 - **Make a fairy**: design a fairy who joins the game.
 
 Everything is in `index.html`. Open it in any browser to play.
+
+## Voice
+
+The storyteller is Emma from [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), recorded by `voice/record.py`.
