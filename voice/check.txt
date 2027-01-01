@@ -1,129 +1,129 @@
-ok   1.60s  You found the rose fairy.  ->  You found the rose fairy.
-ok   1.51s  It's the rose fairy!  ->  It's the rose fairy.
-ok   1.78s  Can you find the rose fairy?  ->  Can you find the rose fairy?
-ok   2.30s  Now, where is the rose fairy hiding?  ->  Now, where is the rose fairy hiding?
-ok   1.54s  That's the rose fairy.  ->  That's the rose fairy.
-ok   1.51s  You found the leaf fairy.  ->  You found the leaf fairy.
-ok   1.43s  It's the leaf fairy!  ->  It's the leaf fairy.
-ok   1.71s  Can you find the leaf fairy?  ->  Can you find the leaf fairy?
-ok   2.22s  Now, where is the leaf fairy hiding?  ->  Now, where is the leaf fairy hiding?
-ok   1.45s  That's the leaf fairy.  ->  That's the leaf fairy.
-??   1.58s  You found the moon fairy.  ->  You found the moon fairies.
-ok   1.49s  It's the moon fairy!  ->  It's the moon fairy.
-??   1.73s  Can you find the moon fairy?  ->  Can you find the moon fairies?
-ok   2.26s  Now, where is the moon fairy hiding?  ->  Now, where is the moon fairy hiding?
-ok   1.51s  That's the moon fairy.  ->  That's the moon fairy.
-ok   1.45s  You found the mermaid.  ->  You found the mermaid.
-??   1.30s  It's the mermaid!  ->  It's the mermaider.
-ok   1.60s  Can you find the mermaid?  ->  Can you find the mermaid?
-ok   2.07s  Now, where is the mermaid hiding?  ->  Now, where is the mermaid hiding?
-ok   1.34s  That's the mermaid.  ->  That's the mermaid.
-ok   1.51s  You found the unicorn.  ->  You found the unicorn
-ok   1.41s  It's the unicorn!  ->  It's the unicorn.
-??   1.69s  Can you find the unicorn?  ->  Can you find the unicorns?
-ok   2.11s  Now, where is the unicorn hiding?  ->  Now, where is the unicorn hiding?
-ok   1.41s  That's the unicorn.  ->  That's the unicorn
-??   1.47s  You found the dragon.  ->  You found the dragons
-ok   1.32s  It's the dragon!  ->  It's the dragon.
-??   1.62s  Can you find the dragon?  ->  Can you find the dragons?
-ok   2.07s  Now, where is the dragon hiding?  ->  Now where is the dragon hiding?
-ok   1.32s  That's the dragon.  ->  That's the dragon
-ok   1.71s  You found the flying kitty.  ->  You found the flying kitty
-ok   1.56s  It's the flying kitty!  ->  It's the flying kitty.
-ok   1.88s  Can you find the flying kitty?  ->  Can you find the flying kitty?
-ok   2.33s  Now, where is the flying kitty hiding?  ->  Now, where is the flying kitty hiding?
-ok   1.64s  That's the flying kitty.  ->  That's the flying kitty
-ok   1.58s  You found the star bunny.  ->  You found the star bunny.
-ok   1.43s  It's the star bunny!  ->  It's the star bunny.
-ok   1.75s  Can you find the star bunny?  ->  Can you find the star bunny?
-ok   2.20s  Now, where is the star bunny hiding?  ->  Now, where is the star bunny hiding?
-ok   1.47s  That's the star bunny.  ->  That's the star bunny.
-ok   1.81s  You found the toadstool pixie.  ->  You found the toadstool pixie.
-ok   1.66s  It's the toadstool pixie!  ->  It's the Toadstool Pixie.
-ok   1.98s  Can you find the toadstool pixie?  ->  Can you find the toadstool pixie?
-ok   2.43s  Now, where is the toadstool pixie hiding?  ->  Now where is the toadstool pixie hiding?
-??   1.77s  That's the toadstool pixie.  ->  That's the toad store pixie
-ok   1.51s  You found the firebird.  ->  You found the firebird.
-??   1.41s  It's the firebird!  ->  It's the Firebirdy.
-ok   1.69s  Can you find the firebird?  ->  Can you find the firebird?
-ok   2.15s  Now, where is the firebird hiding?  ->  Now where is the firebird hiding?
-??   1.45s  That's the firebird.  ->  That's the fire birdie
-ok   1.77s  You found the golden fairy.  ->  You found the golden fairy
-ok   1.62s  It's the golden fairy!  ->  It's the Golden Fairy.
-ok   1.90s  Can you find the golden fairy?  ->  Can you find the golden fairy?
-ok   2.33s  Now, where is the golden fairy hiding?  ->  Now, where is the golden fairy hiding?
-ok   1.64s  That's the golden fairy.  ->  That's the golden fairy
-ok   1.90s  You found your very own fairy.  ->  You found your very own fairy.
-ok   1.77s  It's your very own fairy!  ->  It's your very own fairy.
-??   2.02s  Can you find your very own fairy?  ->  Can you find your very own fairies?
-ok   2.50s  Now, where is your very own fairy hiding?  ->  Now, where is your very own fairy hiding?
-ok   1.77s  That's your very own fairy.  ->  That's your very own fairy.
-ok   1.32s  Oh, well done!  ->  Oh, well done.
-ok   1.15s  Lovely!  ->  Lovely.
-??   1.09s  Clever you!  ->  The clever use.
-ok   1.16s  Hooray!  ->  Hooray
-??   1.03s  Peekaboo!  ->  Peekaboo's
-??   1.22s  Oh, hello!  ->  So old hello
-ok   1.13s  Keep looking.  ->  Keep looking.
-??   1.29s  Try another one.  ->  Try another one's
-??   1.26s  Still hiding!  ->  They're still hiding there.
-??   1.49s  Ooh, who is hiding?  ->  Lou, who is hiding?
-ok   1.32s  Tap to find them.  ->  Tap to find them.
-ok   1.56s  Hello, sweetheart!  ->  Hello sweetheart
-ok   1.66s  Shall we find some friends?  ->  Shall we find some friends?
-ok   1.51s  Somebody is hiding.  ->  Somebody is hiding.
-ok   1.28s  Can you see them?  ->  Can you see them?
-ok   1.71s  What a lovely photo!  ->  What a lovely photo.
-ok   1.56s  Who is hiding in it?  ->  Who is hiding in it?
-ok   1.07s  Ooh, lovely!  ->  Ooh, lovely.
-ok   1.75s  Can you see anyone hiding?  ->  Can you see anyone hiding?
-??   1.28s  Where shall we look?  ->  Where shall we look here?
-ok   1.88s  Your fairy has joined the game!  ->  Your fairy has joined the game.
-??   1.36s  Hello, darling!  ->  Hello darlings
-ok   1.94s  Shall we go and find some fairies?  ->  Shall we go and find some fairies?
-??   1.47s  Well done, darling!  ->  Well done darlings
-ok   1.24s  You found them all.  ->  You found them all.
-ok   1.51s  Oh, how wonderful!  ->  Oh, how wonderful.
-ok   1.66s  You finished every level.  ->  You finished every level.
-??   1.86s  You are a fairy finding star!  ->  You are a very finding star.
-??   1.20s  Well done, you!  ->  Well done Duke!
-??   1.11s  Level 1.  ->  Level one to
-??   1.47s  That was level 1.  ->  That was level one.
-??   1.17s  Level 2.  ->  Level 2A
-??   1.51s  That was level 2.  ->  That was level two.
-ok   1.15s  Level 3.  ->  Level 3
-ok   1.51s  That was level 3.  ->  That was Level 3.
-ok   1.50s  Level 4.  ->  Level 4
-??   1.56s  That was level 4.  ->  That was level four.
-ok   1.24s  Level 5.  ->  Level 5.
-ok   1.64s  That was level 5.  ->  That was level 5.
-??   1.17s  Level 6.  ->  Level 6 here.
-??   1.49s  That was level 6.  ->  That was level 60.
-ok   1.20s  Level 7.  ->  Level 7.
-ok   1.60s  That was level 7.  ->  That was level 7.
-??   1.13s  Level 8.  ->  Level E to
-ok   1.51s  That was level 8.  ->  That was level 8.
-ok   1.15s  Level 9.  ->  Level 9
-ok   1.54s  That was level 9.  ->  That was level 9.
-ok   1.15s  Level 10.  ->  Level 10
-ok   1.49s  That was level 10.  ->  That was level 10.
-??   1.49s  Find 3 friends.  ->  I find three friends
-??   1.43s  They are peeking out!  ->  They are peeking out to
-ok   1.75s  Now they pop in and out.  ->  Now they pop in and out
-??   1.51s  Find 4 friends!  ->  Find four friends.
-ok   1.09s  Quicker now!  ->  Quicker now.
-??   1.54s  Find 5 friends.  ->  Find five friends
-ok   1.51s  Find the right friend.  ->  Find the right friend.
-ok   1.71s  Look at the top to see who!  ->  Look at the top to see who.
-ok   1.64s  More places to hide!  ->  More places to hide
-ok   1.58s  Remember who is where.  ->  Remember who is where.
-??   0.75s  Cheeky!  ->  That's EK.
-ok   1.49s  They swap places.  ->  They swap places.
-ok   1.45s  Watch for the wiggles.  ->  watch for the wiggles
-??   1.15s  It is dark!  ->  If it is dark
-ok   2.15s  Slide your finger to shine the light.  ->  Slide your finger to shine the light.
-ok   2.48s  12 hiding places and 7 friends.  ->  12 hiding places and 7 friends.
-ok   1.22s  Look carefully!  ->  look carefully
-??   2.11s  Fast friends who swap places!  ->  A fast friend who swapped places.
-ok   1.28s  The last level!  ->  the last level
-ok   2.62s  Find everyone, then find the Golden fairy.  ->  Find everyone, then find the Golden Fairy.
+ok   1.60s x0.9  You found the rose fairy.  ->  You found the rose fairy.
+ok   1.51s x0.9  It's the rose fairy!  ->  It's the Rose Fairy.
+ok   1.78s x0.9  Can you find the rose fairy?  ->  Can you find the rose fairy?
+ok   2.30s x0.9  Now, where is the rose fairy hiding?  ->  Now, where is the rose fairy hiding?
+ok   1.54s x0.9  That's the rose fairy.  ->  That's the Rose Fairy.
+ok   1.51s x0.9  You found the leaf fairy.  ->  You found the leaf fairy.
+ok   1.43s x0.9  It's the leaf fairy!  ->  It's the Leaf Fairy
+ok   1.71s x0.9  Can you find the leaf fairy?  ->  Can you find the leaf fairy?
+ok   2.22s x0.9  Now, where is the leaf fairy hiding?  ->  Now, where is the leaf fairy hiding?
+ok   1.45s x0.9  That's the leaf fairy.  ->  That's the leaf fairy
+ok   1.64s x0.87  You found the moon fairy.  ->  You found the moon fairy.
+ok   1.32s x0.9  It's the moon fairy!  ->  It's the Moon Fairy.
+ok   1.64s x0.94  Can you find the moon fairy?  ->  Can you find the Moon Fairy?
+ok   2.26s x0.9  Now, where is the moon fairy hiding?  ->  Now, where is the moon fairy hiding?
+ok   1.51s x0.9  That's the moon fairy.  ->  That's the Moon Fairy.
+ok   1.45s x0.9  You found the mermaid.  ->  You found the mermaid.
+ok   1.08s x0.9  It's the mermaid!  ->  It's the mermaid.
+ok   1.60s x0.9  Can you find the mermaid?  ->  Can you find the mermaid?
+ok   2.07s x0.9  Now, where is the mermaid hiding?  ->  Now, where is the mermaid hiding?
+ok   1.18s x0.9  That's the mermaid.  ->  That's the mermaid.
+??   1.51s x0.9  You found the unicorn.  ->  You found the unicorns.
+ok   1.41s x0.9  It's the unicorn!  ->  It's the unicorn.
+??   1.69s x0.9  Can you find the unicorn?  ->  Can you find the unicorns?
+ok   2.11s x0.9  Now, where is the unicorn hiding?  ->  Now, where is the unicorn hiding?
+ok   1.41s x0.9  That's the unicorn.  ->  That's the unicorn.
+??   1.47s x0.9  You found the dragon.  ->  You found the dragons.
+ok   1.32s x0.9  It's the dragon!  ->  It's the dragon.
+??   1.62s x0.9  Can you find the dragon?  ->  Can you find the dragons?
+ok   2.07s x0.9  Now, where is the dragon hiding?  ->  Now, where is the dragon hiding?
+ok   1.32s x0.9  That's the dragon.  ->  That's the dragon.
+ok   1.71s x0.9  You found the flying kitty.  ->  You found the flying kitty.
+ok   1.56s x0.9  It's the flying kitty!  ->  It's the flying kitty.
+ok   1.64s x0.9  Can you find the flying kitty?  ->  Can you find the flying kitty?
+ok   2.33s x0.9  Now, where is the flying kitty hiding?  ->  Now, where is the flying kitty hiding?
+ok   1.30s x0.9  That's the flying kitty.  ->  That's the flying kitty
+ok   1.58s x0.9  You found the star bunny.  ->  You found the star bunny.
+ok   1.43s x0.9  It's the star bunny!  ->  It's the Star Bunny
+ok   1.75s x0.9  Can you find the star bunny?  ->  Can you find the star bunny?
+ok   2.20s x0.9  Now, where is the star bunny hiding?  ->  Now, where is the star bunny hiding?
+ok   1.47s x0.9  That's the star bunny.  ->  That's the star bunny
+ok   1.81s x0.9  You found the toadstool pixie.  ->  You found the Toadstool Pixie.
+ok   1.66s x0.9  It's the toadstool pixie!  ->  It's the Toadstool Pixie.
+ok   1.98s x0.9  Can you find the toadstool pixie?  ->  Can you find the Toadstool Pixie?
+ok   2.43s x0.9  Now, where is the toadstool pixie hiding?  ->  Now, where is the Toadstool Pixie hiding?
+ok   1.77s x0.9  That's the toadstool pixie.  ->  That's the Toadstool Pixie.
+ok   1.51s x0.9  You found the firebird.  ->  You found the Firebird.
+ok   1.18s x0.9  It's the firebird!  ->  It's the Firebird.
+ok   1.69s x0.9  Can you find the firebird?  ->  Can you find the Firebird?
+ok   2.15s x0.9  Now, where is the firebird hiding?  ->  Now, where is the Firebird hiding?
+ok   1.28s x0.9  That's the firebird.  ->  That's the Firebird.
+ok   1.66s x0.94  You found the golden fairy.  ->  You found the Golden Fairy.
+ok   1.62s x0.9  It's the golden fairy!  ->  It's the Golden Fairy
+ok   1.90s x0.9  Can you find the golden fairy?  ->  Can you find the Golden Fairy?
+ok   2.33s x0.9  Now, where is the golden fairy hiding?  ->  Now, where is the golden fairy hiding?
+ok   1.64s x0.9  That's the golden fairy.  ->  That's the Golden Fairy.
+ok   1.90s x0.9  You found your very own fairy.  ->  You found your very own fairy.
+ok   1.77s x0.9  It's your very own fairy!  ->  It's your very own fairy.
+ok   1.66s x0.94  Can you find your very own fairy?  ->  Can you find your very own fairy?
+ok   2.50s x0.9  Now, where is your very own fairy hiding?  ->  Now, where is your very own fairy hiding?
+ok   1.77s x0.9  That's your very own fairy.  ->  That's your very own fairy.
+ok   1.32s x0.9  Oh, well done!  ->  Oh, well done.
+ok   1.15s x0.9  Lovely!  ->  Lovely.
+??   1.05s x0.98  Clever girl!  ->  Clever girls
+ok   1.16s x0.9  Hooray!  ->  Hooray
+ok   1.03s x0.9  Peekaboo!  ->  Peekaboo
+ok   1.17s x0.94  Oh, hello!  ->  Oh, hello.
+ok   1.13s x0.9  Keep looking.  ->  Keep looking
+ok   1.29s x0.9  Try another one.  ->  Try another one
+ok   1.08s x0.9  Still hiding!  ->  still hiding
+ok   1.39s x0.94  Ooh, who is hiding?  ->  Ooh, who is hiding?
+ok   1.32s x0.9  Tap to find them.  ->  Tap to find them
+ok   1.42s x0.9  Hello, sweetheart!  ->  Hello, sweetheart
+ok   1.52s x0.9  Shall we find some friends?  ->  Shall we find some friends?
+ok   1.51s x0.9  Somebody is hiding.  ->  Somebody is hiding.
+ok   1.28s x0.9  Can you see them?  ->  Can you see them?
+ok   1.71s x0.9  What a lovely photo!  ->  What a lovely photo
+ok   1.46s x0.9  Who is hiding in it?  ->  Who is hiding in it?
+ok   1.04s x0.94  Ooh, lovely!  ->  Ooh, lovely.
+ok   1.75s x0.9  Can you see anyone hiding?  ->  Can you see anyone hiding?
+ok   1.10s x0.9  Where shall we look?  ->  Where shall we look?
+ok   1.88s x0.9  Your fairy has joined the game!  ->  Your fairy has joined the game.
+??   1.36s x0.9  Hello, darling!  ->  Hello, darlings.
+ok   1.94s x0.9  Shall we go and find some fairies?  ->  Shall we go and find some fairies?
+ok   1.51s x0.87  Well done, darling!  ->  Well done, darling.
+ok   1.24s x0.9  You found them all.  ->  You found them all.
+ok   1.51s x0.9  Oh, how wonderful!  ->  Oh, how wonderful.
+ok   1.66s x0.9  You finished every level.  ->  You finished every level.
+ok   1.86s x0.9  You are a fairy finding star!  ->  You are a Fairy Finding Star.
+ok   0.94s x0.9  Well done!  ->  Well done.
+ok   1.11s x0.9  Level 1.  ->  Level one
+ok   1.47s x0.9  That was level 1.  ->  That was level one.
+ok   1.02s x0.9  Level 2.  ->  Level 2
+ok   1.51s x0.9  That was level 2.  ->  That was level 2.
+ok   1.15s x0.9  Level 3.  ->  Level 3
+ok   1.51s x0.9  That was level 3.  ->  That was level 3.
+ok   1.50s x0.9  Level 4.  ->  Level 4
+ok   1.56s x0.9  That was level 4.  ->  That was level four.
+ok   1.04s x0.9  Level 5.  ->  Level 5
+ok   1.64s x0.9  That was level 5.  ->  That was level 5.
+ok   0.98s x0.9  Level 6.  ->  Level 6
+ok   1.34s x0.9  That was level 6.  ->  That was level six
+ok   1.04s x0.9  Level 7.  ->  Level 7
+ok   1.60s x0.9  That was level 7.  ->  That was level 7.
+ok   0.92s x0.9  Level 8.  ->  Level 8
+ok   1.38s x0.9  That was level 8.  ->  That was level 8
+ok   1.15s x0.9  Level 9.  ->  Level 9
+ok   1.54s x0.9  That was level 9.  ->  That was level 9.
+ok   1.00s x0.9  Level 10.  ->  Level 10
+ok   1.49s x0.9  That was level 10.  ->  That was level 10.
+ok   1.36s x0.9  Find 3 friends.  ->  Find three friends.
+ok   1.26s x0.9  They are peeking out!  ->  They are peeking out.
+ok   1.75s x0.9  Now they pop in and out.  ->  Now they pop in and out.
+ok   1.36s x0.9  Find 4 friends!  ->  Find four friends.
+ok   1.11s x0.87  Quicker now!  ->  quicker now
+ok   1.42s x0.9  Find 5 friends.  ->  Find Five Friends
+ok   1.34s x0.9  Find the right friend.  ->  Find the right friend.
+ok   1.71s x0.9  Look at the top to see who!  ->  Look at the top to see who.
+ok   1.64s x0.9  More places to hide!  ->  More places to hide.
+ok   1.58s x0.9  Remember who is where.  ->  Remember who is where.
+ok   1.45s x0.9  They are being cheeky!  ->  They are being cheeky.
+ok   1.49s x0.9  They swap places.  ->  They swap places.
+ok   1.24s x0.9  Watch for the wiggles.  ->  Watch for the Wiggles
+ok   1.07s x0.94  It is dark!  ->  It is dark.
+ok   2.15s x0.9  Slide your finger to shine the light.  ->  Slide your finger to shine the light.
+ok   2.48s x0.9  12 hiding places and 7 friends.  ->  12 hiding places and 7 friends.
+ok   1.22s x0.9  Look carefully!  ->  Look carefully.
+ok   2.02s x0.9  Fast friends who swap places!  ->  Fast friends who swap places
+ok   1.28s x0.9  The last level!  ->  The Last Level
+ok   2.62s x0.9  Find everyone, then find the Golden fairy.  ->  Find everyone, then find the Golden Fairy.
