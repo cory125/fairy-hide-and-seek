@@ -7,7 +7,7 @@ from faster_whisper import WhisperModel
 SR = 24000
 
 
-def tidy(a):
+def tidy(a, hard=False):
     """Cut the faint extra 'uh' the voice sometimes adds after the last word; hissy endings (s, k) are kept."""
     h = 480
     e = np.array([np.sqrt((a[i:i + h] ** 2).mean()) for i in range(0, len(a) - h, h)])
@@ -16,7 +16,7 @@ def tidy(a):
         if e[m] <= e[m - 1] and e[m] < 0.8 * tail.max() and 0.008 < tail.max() < 0.4 * e.max():
             seg = a[(m + 1) * h:]
             f = np.abs(np.fft.rfft(seg)) ** 2
-            if (f * np.fft.rfftfreq(len(seg), 1 / SR)).sum() / f.sum() > 2200:
+            if not hard and (f * np.fft.rfftfreq(len(seg), 1 / SR)).sum() / f.sum() > 2200:
                 return a
             n = int(0.07 * SR)
             a = a[:m * h + n].copy()
@@ -43,7 +43,7 @@ def take(t, speed, trim):
     a = a[max(0, loud[0] - 1200): loud[-1] + 3600].copy()
     a *= min(0.9 / np.abs(a).max(), 0.09 / max(1e-6, np.sqrt((a ** 2).mean())))
     f = np.linspace(0, 1, 240, dtype=np.float32); a[:240] *= f; a[-240:] *= f[::-1]
-    return tidy(a) if trim else a
+    return tidy(a, trim == "hard") if trim else a
 
 
 def listen(a):
@@ -55,7 +55,7 @@ reel, cuts, pos, report = [np.zeros(SR // 4, np.float32)], {}, SR // 4, []
 for t in lines:
     best = None
     for speed in (0.9, 0.94, 0.87, 0.98):
-        for trim in (True, False):
+        for trim in (True, False, "hard"):
             a = take(t, speed, trim); heard = listen(a)
             score = difflib.SequenceMatcher(None, words(t), words(heard)).ratio()
             if best is None or score > best[0]:

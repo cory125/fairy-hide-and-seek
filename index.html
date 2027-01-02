@@ -42,10 +42,11 @@ h1{margin:0;font-weight:800;font-size:clamp(38px,11cqw,68px);line-height:1;text-
 @keyframes bob{to{transform:translateY(-9px) rotate(2deg)}}
 #modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,560px)}
 #modes button{background:var(--card);border-radius:26px;padding:8px 6px 10px;box-shadow:0 6px 0 #0b4a3f66;font-size:clamp(19px,5.3cqw,24px);font-weight:800;line-height:1.1}
+#toWalk{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}#modes #toWalk i{height:min(15cqw,8cqh,70px);aspect-ratio:1;margin:0;flex:none}
 #modes button:active,.big:active{transform:translateY(5px)}
 #modes i{display:block;height:min(18cqw,9.5cqh,100px);margin-bottom:5px}
 #modes small{display:block;font-size:14px;font-weight:600;margin-top:3px}
-@container (min-aspect-ratio:1/1){#modes{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,840px)}h1 br{display:none}}
+@container (min-aspect-ratio:1/1){#modes{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,960px)}#modes #toWalk{grid-column:auto;display:block;text-align:center}#modes #toWalk i{height:min(18cqw,9.5cqh,100px);aspect-ratio:auto;margin-bottom:5px}h1 br{display:none}}
 .big{background:var(--pink);color:#fff;font-weight:800;font-size:22px;border-radius:99px;padding:14px 28px 11px;min-height:54px;box-shadow:0 6px 0 #a81f56}
 #bookBtn{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #b98200}
 </style>
@@ -60,6 +61,7 @@ h1{margin:0;font-weight:800;font-size:clamp(38px,11cqw,68px);line-height:1;text-
 <button id="hard"><i></i>Fairy levels<small>10 levels, age 6</small></button>
 <button id="toPhoto"><i></i>Photo magic<small>Hide in your photo</small></button>
 <button id="toMaker"><i></i>Make a fairy<small>Design your own</small></button>
+<button id="toWalk"><i></i><span>Fairy walk<small>Find them with your camera</small></span></button>
 </div>
 <div class="row"><button id="bookBtn" class="big">My fairy book</button><button id="toShare" class="big">Share</button></div>
 </section>
@@ -99,7 +101,7 @@ h1{margin:0;font-weight:800;font-size:clamp(38px,11cqw,68px);line-height:1;text-
 @keyframes shake{20%{transform:rotate(-7deg)}50%{transform:rotate(6deg) scale(1.05)}75%{transform:rotate(-4deg)}}
 .star{position:absolute;z-index:70;width:22px;height:22px;margin:-11px;pointer-events:none;animation:burst .8s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.2);opacity:0}}
-#hello,#party,#book,#photo,#maker,#map,#intro,#where,#share,#voice{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 16px;text-align:center}
+#hello,#party,#book,#photo,#maker,#map,#intro,#where,#share,#voice,#walk{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 16px;text-align:center}
 #hello{background:#0b3c4699;color:#fff;font-weight:800;font-size:clamp(32px,9cqw,54px);line-height:1.05}
 #hello div{width:min(74cqw,52cqh);aspect-ratio:1;animation:pop .5s cubic-bezier(.3,1.7,.6,1)}
 @keyframes pop{from{transform:scale(.2) rotate(-20deg)}}
@@ -108,6 +110,7 @@ h2{margin:0;font-size:clamp(34px,9.5cqw,56px);font-weight:800;line-height:1.05}
 #gang{display:flex;flex-wrap:wrap;justify-content:center;max-width:620px}
 #gang div{width:min(29cqw,24cqh,170px);aspect-ratio:1;animation:bob .5s ease-in-out infinite alternate}
 #gang div:nth-child(even){animation-delay:-.5s}
+#gang.snaps{gap:10px}#gang img{width:min(28cqw,150px);aspect-ratio:3/4;object-fit:cover;border:5px solid #fffdf4;border-radius:12px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 #party .big{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #b98200;font-size:28px;padding:18px 40px 14px}
 #party .plain{min-height:48px;padding:8px 20px;font-size:19px}
 #book,#photo,#maker{background:#ffe9a8;justify-content:flex-start;overflow-y:auto}
@@ -115,6 +118,10 @@ h2{margin:0;font-size:clamp(34px,9.5cqw,56px);font-weight:800;line-height:1.05}
 #map{background:#7fcf9a;justify-content:flex-start;overflow-y:auto}#map>*{flex:none}
 #intro{background:#0f6d7c;color:#fff}#intro>div{height:min(56cqw,34cqh);aspect-ratio:1}#intro p{margin:0;font-size:clamp(21px,5.8cqw,28px);max-width:17em;line-height:1.2}
 #toVoice{position:absolute;right:12px;top:12px;width:48px;height:48px;border-radius:50%;background:var(--card);padding:11px;box-shadow:0 4px 0 #0b3c4655;z-index:3}
+#walk{background:#8fd9a6;justify-content:safe center;overflow-y:auto}#walk>*{flex:none}#walk p{margin:0;max-width:26em}#walk>div:first-of-type{height:min(50cqw,28cqh);aspect-ratio:1}#walk a{color:var(--ink);font-weight:800}
+#live{position:absolute;inset:0;background:#123c46;overflow:hidden;touch-action:none}#live video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar{position:absolute;left:0;top:0;width:220px;height:220px;margin:-110px;will-change:transform}.ar.off{visibility:hidden}.ar.hint .cover{animation:shake .7s infinite}
+#arrow{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px;pointer-events:none;filter:drop-shadow(0 3px 0 #0b3c4666)}
 #voice{background:#ffc4d8;justify-content:flex-start;overflow-y:auto}#voice>*{flex:none}#voice p{margin:0;max-width:26em}
 #vlist{display:grid;gap:10px;width:min(100%,420px)}#vlist button{background:var(--card);border-radius:22px;padding:13px 18px 10px;min-height:56px;font-size:19px;font-weight:800;box-shadow:0 4px 0 #d98aa6;text-align:left}#vlist small{display:block;font-size:14px;font-weight:600}
 #vlist [aria-pressed=true]{outline:4px solid var(--ink)}
@@ -188,6 +195,13 @@ label.big:focus-within{outline:4px solid #fff;outline-offset:3px}
 </div>
 <section id="hello" hidden></section>
 <section id="map" hidden><h2>Fairy levels</h2><div id="path"></div><button id="mapBack" class="big">Back</button><button id="redo" class="plain">Start all levels again</button></section>
+<section id="walk" hidden><h2>Fairy walk</h2><div></div>
+<div class="pick" id="wl"><button data-l="easy" aria-pressed="true">Easy</button><button data-l="hard" aria-pressed="false">Tricky</button></div>
+<p>Hold up your phone, turn around and go for a little walk. Somebody is hiding!</p>
+<button id="walkGo" class="big sun">Start walking</button>
+<p id="wmsg" role="status"></p>
+<p><b>Grown-ups:</b> stay close, and keep away from roads, stairs and water. The camera picture stays on this device. A photo of each friend you find is kept only until you leave.</p>
+<button id="walkBack" class="big">Back</button></section>
 <section id="voice" hidden><h2>Storyteller voice</h2><p>Tap a voice to hear it. The best British one is at the top.</p><div id="vlist"></div><button id="voiceBack" class="big">Done</button></section>
 <section id="share" hidden><h2>Share the game</h2><svg viewBox="-2 -2 37 37" role="img" aria-label="QR code for https://cory125.github.io/fairy-hide-and-seek/" shape-rendering="crispEdges"><path fill="#fff" d="M-2-2h37v37h-37z"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM30 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM30 15h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM29 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM2 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM25 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM28 30h1v1h-1z"/></svg><p id="url">https://cory125.github.io/fairy-hide-and-seek/</p><div class="row"><button id="copy" class="big sun">Copy link</button><button id="send" class="big" hidden>Send link</button></div><p id="told" role="status"></p><button id="shareBack" class="plain">Back</button></section>
 <section id="where" hidden><h2>Where shall we look?</h2><div id="spotsList"></div><button id="whereBack" class="big">Back</button></section>
@@ -388,15 +402,15 @@ const say=(t,force)=>{if(!on&&!force)return;if(emma()&&tape(t))return;hush();try
 const any=(...a)=>a[Math.random()*a.length|0];
 
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let pic=null,lvl='easy',mode='',place=0,cast=[],spots=[],aim=null,busy=false,last=0,timers=[],book=[];
+let walk=null,pic=null,lvl='easy',mode='',place=0,cast=[],spots=[],aim=null,busy=false,last=0,timers=[],book=[];
 try{const b=JSON.parse(localStorage.getItem('fairybook'));if(Array.isArray(b))book=b.filter(i=>i<BASE)}catch{}
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const the=b=>b.own?b.name:'the '+b.name.toLowerCase();
 
 const paint=()=>{stage.dataset.p=place;$('sky').innerHTML=S(places[place].sky,'0 0 1000 400','preserveAspectRatio="xMidYMax slice"')};
 const sparkle=(x,y,n=9)=>{for(let i=0;i<n;i++){const e=document.createElement('div'),a=i/n*6.283;e.className='star';e.style.cssText=`left:${x}px;top:${y}px;--x:${Math.cos(a)*90}px;--y:${Math.sin(a)*90}px`;e.innerHTML=S(`<path d="${starD}" fill="${['#ffd23f','#ff4f8b','#fff'][i%3]}"/>`,'0 0 24 24');stage.append(e);setTimeout(()=>e.remove(),800)}};
-const show=id=>{for(const i of['home','hello','party','book','photo','maker','map','intro','where','share','voice'])$(i).hidden=i!=id;$('hud').hidden=id!='game'};
-const reset=()=>{$('dark').hidden=true;stage.classList.remove('night');timers.forEach(clearTimeout);timers=[];busy=false};
+const show=id=>{for(const i of['home','hello','party','book','photo','maker','map','intro','where','share','voice','walk'])$(i).hidden=i!=id;$('hud').hidden=id!='game'};
+const reset=()=>{endWalk();$('dark').hidden=true;stage.classList.remove('night');timers.forEach(clearTimeout);timers=[];busy=false};
 const goHome=()=>{reset();mode='';pic=null;lev=-1;$('spots').innerHTML='';show('home')};
 
 const tray=()=>{$('tray').innerHTML=cast.map(c=>`<div class="${c.got?'got':''}">${beasts[c.b].svg}</div>`).join('')};
@@ -428,33 +442,34 @@ const tick=()=>{later(()=>{
     if(mode=='hard'&&!pic){const s=hid[Math.random()*hid.length|0];s&&flash(s,'up',cfg.peek)}
     if(idle>(mode=='easy'?(pic?7000:5000):pic?12000:14000+Math.max(0,lev)*1500))help(1400)
   }tick()},pic?1700:cfg.every)};
-const help=ms=>{const hid=spots.filter(s=>s.who&&!s.who.got),s=aim?hid.find(s=>s.who==aim):hid[0];if(s){if(cfg.dark&&!pic){const q=s.el.getBoundingClientRect(),o=stage.getBoundingClientRect();shine(q.left-o.left+q.width/2,q.top-o.top+q.height/2)}flash(s,'hint',ms);flash(s,'up',ms)}};
+const help=ms=>{if(walk)return guide(1);const hid=spots.filter(s=>s.who&&!s.who.got),s=aim?hid.find(s=>s.who==aim):hid[0];if(s){if(cfg.dark&&!pic){const q=s.el.getBoundingClientRect(),o=stage.getBoundingClientRect();shine(q.left-o.left+q.width/2,q.top-o.top+q.height/2)}flash(s,'hint',ms);flash(s,'up',ms)}};
 const flash=(s,c,ms)=>{s.el.classList.add(c);later(()=>s.el.classList.remove(c),ms)};
 
 const found=s=>{
-  busy=true;s.who.got=true;s.el.classList.add(pic?'out':'gone');
+  if(walk)snap(s);busy=true;s.who.got=true;s.el.classList.add(pic?'out':'gone');
   const b=beasts[s.who.b];if(s.who.b<BASE&&!book.includes(s.who.b)){book.push(s.who.b);try{localStorage.setItem('fairybook',JSON.stringify(book))}catch{}}
   chime();{const X=spoken(b);say(any('Oh, well done!','Lovely!','Clever girl!','Hooray!')+' '+any(`You found ${X}.`,`It's ${X}!`))}
   $('hello').innerHTML=`<div>${b.svg}</div>${esc(b.name)}!`;$('hello').hidden=false;
   sparkle(stage.clientWidth/2,stage.clientHeight/2,14);tray();
-  later(()=>{$('hello').hidden=true;busy=false;last=Date.now();cast.every(c=>c.got)?party():askNext()},lev<0?2000:1500)};
-const party=()=>{reset();if(pic)develop();for(const i of['shot','hold','again'])$(i).hidden=!pic;$('gang').hidden=!!pic;$('next').textContent=pic?'Hide again':'Next place';
+  later(()=>{$('hello').hidden=true;busy=false;last=Date.now();cast.every(c=>c.got)?party():walk?stroll():askNext()},lev<0?2000:1500)};
+const party=()=>{const w=walk,album=w?.shots;reset();if(pic)develop();for(const i of['shot','hold','again'])$(i).hidden=!pic;$('gang').hidden=!!pic;$('next').textContent=pic?'Hide again':'Next place';
   $('won').innerHTML='';$('party').firstChild.textContent='You found them all!';$('again').textContent=pic?'Try another photo':'Pick a place';$('again').hidden=false;
   if(lev>=0){const n=cast.length,k=oops<=n/2?3:oops<=n*1.5?2:1;stars[lev]=Math.max(stars[lev]||0,k);try{localStorage.setItem('fairylevels',JSON.stringify([...stars].map(x=>x||0)))}catch{}
     $('party').firstChild.textContent=lev==9?'You finished every level!':`Level ${lev+1} done!`;
     $('won').innerHTML=[0,1,2].map(i=>gem(i<k)).join('');$('next').textContent=lev==9?'Level map':'Next level';$('again').textContent='Play this level again';$('again').hidden=false}
-  show('party');$('spots').innerHTML='';$('gang').innerHTML=cast.map(c=>`<div>${beasts[c.b].svg}</div>`).join('');
-  scale.forEach((f,i)=>note(f,i*.1,.5));say(lev==9?'Oh, how wonderful! You finished every level. You are a fairy finding star!':lev>=0?'Well done! That was level '+(lev+1)+'.':'Well done, darling! You found them all.');
+  if(w){$('party').firstChild.textContent='What a lovely walk!';$('next').textContent='Walk again';$('again').hidden=true;$('hold').hidden=false}$('party').dataset.w=w?1:'';
+  show('party');$('spots').innerHTML='';$('gang').className=w?'snaps':'';$('gang').innerHTML=w?album.map(u=>`<img alt="A friend you found" src="${u}">`).join(''):cast.map(c=>`<div>${beasts[c.b].svg}</div>`).join('');
+  scale.forEach((f,i)=>note(f,i*.1,.5));say(w?'What a lovely walk! You found them all.':lev==9?'Oh, how wonderful! You finished every level. You are a fairy finding star!':lev>=0?'Well done! That was level '+(lev+1)+'.':'Well done, darling! You found them all.');
   for(let i=0;i<7;i++)later(()=>sparkle(Math.random()*stage.clientWidth,Math.random()*stage.clientHeight*.7,10),i*350)};
 
 $('spots').addEventListener('click',e=>{
-  const el=e.target.closest('.spot,.pspot');if(!el||busy)return;
+  const el=e.target.closest('.spot,.pspot,.ar');if(!el||busy)return;
   const s=spots[el.dataset.i],w=s.who&&!s.who.got?s.who:null;last=Date.now();
   if(w&&(pic||mode=='easy'||cfg.any||w==aim))return found(s);oops++;
   el.classList.remove('shake');void el.offsetWidth;flash(s,'shake',500);
   if(w){flash(s,'hi',1100);note(392,0,.2);note(494,.12,.3);say(any('Peekaboo!','Oh, hello!')+` That's ${spoken(beasts[w.b])}. `+any('Keep looking.','Try another one.'))}
   else{note(330,0,.18,.1,'triangle');note(262,.12,.25,.1,'triangle')}});
-stage.addEventListener('pointerdown',e=>{if(mode&&!busy&&!e.target.closest('#hud,#party')){const r=stage.getBoundingClientRect();if(!$('dark').hidden)shine(e.clientX-r.left,e.clientY-r.top);sparkle(e.clientX-r.left,e.clientY-r.top,5);if(!e.target.closest('.spot,.pspot'))note(scale[Math.random()*8|0],0,.3,.08)}});
+stage.addEventListener('pointerdown',e=>{if(mode&&!busy&&!e.target.closest('#hud,#party')){const r=stage.getBoundingClientRect();if(!$('dark').hidden)shine(e.clientX-r.left,e.clientY-r.top);sparkle(e.clientX-r.left,e.clientY-r.top,5);if(!walk&&!e.target.closest('.spot,.pspot'))note(scale[Math.random()*8|0],0,.3,.08)}});
 document.addEventListener('click',wake,true);
 
 $('easy').onclick=()=>{chime();where()};
@@ -485,7 +500,7 @@ $('mapBack').onclick=()=>goHome();
 $('redo').onclick=()=>{if($('redo').textContent!='Tap again to clear your stars')return $('redo').textContent='Tap again to clear your stars';stars=[];try{localStorage.removeItem('fairylevels')}catch{}openMap()};
 stage.addEventListener('pointermove',e=>{if(!$('dark').hidden){const r=stage.getBoundingClientRect();shine(e.clientX-r.left,e.clientY-r.top)}});
 $('back').onclick=$('stop').onclick=()=>lev>=0?openMap():goHome();
-$('next').onclick=()=>{if(pic)return hide(pic);if(lev>=0)return lev==9?openMap():intro(lev+1);place=(place+1)%places.length;start(mode)};
+$('next').onclick=()=>{if($('party').dataset.w)return openWalk();if(pic)return hide(pic);if(lev>=0)return lev==9?openMap():intro(lev+1);place=(place+1)%places.length;start(mode)};
 $('ask').onclick=()=>aim&&say(`Can you find ${spoken(beasts[aim.b])}?`);$('ask').style.pointerEvents='auto';
 const horn=()=>$('snd').innerHTML=S(P('M3 9v6h4l6 5V4L7 9z','#ff4f8b')+(on?L('M16.500 8.500q3 3.500 0 7M19 6q5 6 0 12','#123c46',2):L('M17 9l5 6M22 9l-5 6','#123c46',2.200)),'0 0 24 24');
 $('wand').onclick=()=>{if(busy)return;oops++;last=Date.now();note(1175,0,.3);note(1568,.1,.4);help(1800)};
@@ -543,6 +558,64 @@ $('album').onclick=e=>{const b=e.target.closest('button');if(b)hide(shots[b.data
 $('wipe').onclick=async()=>{if($('wipe').textContent!='Tap again to clear them all')return $('wipe').textContent='Tap again to clear them all';try{await store('readwrite',o=>{o.clear()})}catch{}shots=[];album()};
 $('lvl').onclick=e=>{const b=e.target.closest('button');if(!b)return;lvl=b.dataset.l;for(const x of $('lvl').children)x.setAttribute('aria-pressed',x==b)};
 
+/* ---- fairy walk: live camera plus the phone's own sense of direction. Nothing is recorded or sent. ---- */
+let wlvl='easy';const rad=Math.PI/180;
+const openWalk=()=>{goHome();$('wmsg').textContent='';show('walk')};
+function endWalk(){if(!walk)return;const w=walk;walk=null;cancelAnimationFrame(w.raf);w.stream?.getTracks().forEach(t=>t.stop());w.lock?.release?.().catch(()=>{});removeEventListener('deviceorientation',w.turn);removeEventListener('devicemotion',w.step)}
+/* columns of the matrix are the phone's right, top and screen directions in the world (east, north, up) */
+const facing=(a,b,g)=>{const[A,B,G]=[a*rad,b*rad,g*rad],c=Math.cos,z=Math.sin;return[c(A)*c(G)-z(A)*z(B)*z(G),-c(B)*z(A),c(G)*z(A)*z(B)+c(A)*z(G),c(G)*z(A)+c(A)*z(B)*z(G),c(A)*c(B),z(A)*z(G)-c(A)*c(G)*z(B),-c(B)*z(G),z(B),c(B)*c(G)]};
+const beginWalk=async()=>{
+  const ask=async E=>{try{return typeof E?.requestPermission=='function'?await E.requestPermission():'granted'}catch{return'denied'}};
+  const sense=Promise.all([ask(window.DeviceOrientationEvent),ask(window.DeviceMotionEvent)]);
+  $('wmsg').textContent='Opening the camera...';let stream;
+  try{await sense;stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}})}
+  catch(e){$('wmsg').innerHTML=e?.name=='NotAllowedError'||!navigator.mediaDevices?'The camera is not allowed here. Open <a href="'+LINK+'">the game\'s web page</a> in your browser and tap Allow when it asks.':'The camera could not open. Close other apps that use it and try again.';return}
+  if($('walk').hidden)return stream.getTracks().forEach(t=>t.stop());
+  reset();pic=null;lev=-1;mode=wlvl;cfg={any:1};deal(wlvl=='easy'?4:6);spots=[];
+  const w=walk={stream,m:null,yaw:0,pitch:0,steps:0,shots:[],s:null,since:Date.now(),talk:0,ping:0,raf:0};
+  $('spots').innerHTML='<div id="live"><video playsinline muted autoplay></video><div id="ar"></div><div id="arrow" hidden>'+S('<circle cx="50" cy="50" r="46" fill="#fffdf4"/><path d="M50 14 80 50H62v34H38V50H20z" fill="#ff4f8b"/>','0 0 100 100')+'</div></div>';
+  const v=w.video=$('live').firstChild;v.srcObject=stream;v.play().catch(()=>{});
+  w.turn=e=>{if(e.beta==null||e.alpha==null)return;const n=facing(e.alpha,e.beta,e.gamma);w.real=true;w.m=w.m?w.m.map((o,i)=>o+(n[i]-o)*.35):n};
+  let avg=9.8,was=0;w.step=e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;const g=Math.hypot(a.x,a.y,a.z);avg+=(g-avg)*.05;const t=Date.now();if(g>avg+1.3&&t-was>330){was=t;w.steps++;if(w.s&&w.near)w.s.size=Math.min(1.5,w.s.size+.07)}};
+  addEventListener('deviceorientation',w.turn);addEventListener('devicemotion',w.step);
+  /* no direction sensor (a laptop, or not allowed): drag to look around */
+  let px=null,py;const L0=$('live');L0.onpointerdown=e=>{px=e.clientX;py=e.clientY};L0.onpointermove=e=>{if(px==null||w.real)return;w.yaw-=(e.clientX-px)*.16;w.pitch=Math.max(-60,Math.min(60,w.pitch+(e.clientY-py)*.16));px=e.clientX;py=e.clientY};L0.onpointerup=L0.onpointercancel=()=>px=null;
+  try{navigator.wakeLock?.request('screen').then(l=>walk==w?w.lock=l:l.release()).catch(()=>{})}catch{}
+  show('game');tray();$('ask').hidden=false;$('ask').textContent='Look around!';say("Let's go on a fairy walk! Look all around you.");
+  setTimeout(()=>walk==w&&hideNear(),1500);w.raf=requestAnimationFrame(look)};
+const look=()=>{const w=walk;if(!w)return;w.raf=requestAnimationFrame(look);
+  const m=w.real?w.m:facing(-w.yaw,90+w.pitch,0);w.now=m;const s=w.s;if(!s||busy){$('arrow').hidden=true;return}
+  const W=stage.clientWidth,H=stage.clientHeight,d=[0,1,2].map(i=>m[i]*s.dir[0]+m[i+3]*s.dir[1]+m[i+6]*s.dir[2]);
+  const q=(screen.orientation?.angle??window.orientation??0)*rad,x=d[0]*Math.cos(q)-d[1]*Math.sin(q),y=d[0]*Math.sin(q)+d[1]*Math.cos(q),f=Math.max(W,H)/2/Math.tan(32*rad);
+  const off=Math.acos(Math.max(-1,Math.min(1,-d[2])))/rad,sx=W/2+x/Math.max(.05,-d[2])*f,sy=H/2-y/Math.max(.05,-d[2])*f,seen=d[2]<-.15&&sx>-60&&sx<W+60&&sy>-60&&sy<H+60;
+  w.near=off<28;w.off=off;w.side=[x,y];s.x=sx;s.y=sy;s.el.classList.toggle('off',!seen);
+  if(seen)s.el.style.transform=`translate(${sx}px,${sy}px) scale(${s.size})`;
+  const inside=seen&&sx>20&&sx<W-20&&sy>90&&sy<H-20,t=Date.now(),idle=t-w.since,tell=!inside&&(mode=='easy'||idle>13000||t<w.show),A=$('arrow');A.hidden=!tell;
+  if(tell){const a=Math.atan2(x,y);A.style.transform=`translate(${W/2+Math.sin(a)*(W/2-56)}px,${H/2+40-Math.cos(a)*(H/2-120)}px) rotate(${a}rad)`}
+  if(t>w.ping){w.ping=t+350+off*9;if(!inside)note(500+(180-off)*4,0,.18,.045)}
+  if(inside&&!s.met){s.met=1;say(any('I can see a sparkle!','Ooh, who is that?'));$('ask').textContent='Tap to find them!'}
+  else if(!inside&&t>w.talk&&idle>5000)guide()};
+const guide=loud=>{const w=walk;if(!w?.s)return;w.talk=Date.now()+(mode=='easy'?8000:14000);w.show=Date.now()+(loud?6000:0);if(loud)flash(w.s,'hint',1800);
+  if(w.near)return say('Nearly there!');const[x,y]=w.side;say(w.off>125?'Look behind you.':Math.abs(y)>Math.abs(x)*1.3?(y>0?'Look up high.':'Look down low.'):x<0?'Look to the left.':'Look to the right.')};
+/* hide the next friend in a direction the child is not looking at yet */
+const hideNear=()=>{const w=walk,c=cast.find(c=>!c.got);if(!w||!c)return;
+  const m=w.now||facing(0,90,0),e=mode=='easy',yaw=Math.atan2(-m[2],-m[5])+(Math.random()<.5?-1:1)*(e?35+Math.random()*50:70+Math.random()*100)*rad,p=(e?-16+Math.random()*20:-26+Math.random()*42)*rad;
+  const all=places.flatMap(p=>p.cov).filter(c=>!c[2]),cov=all[Math.random()*all.length|0];
+  $('ar').innerHTML=`<button class="ar off ${e?'easy':''}" data-i="0" aria-label="Look behind the ${cov[0]}"><div class="hole"><div class="who">${beasts[c.b].svg}</div></div><div class="cover">${S(cov[1])}</div></button>`;
+  w.s={who:c,cov,el:$('ar').firstChild,size:e?.8:.55,dir:[Math.sin(yaw)*Math.cos(p),Math.cos(yaw)*Math.cos(p),Math.sin(p)]};spots=[w.s];w.since=last=Date.now();w.talk=w.since+3500;w.show=0;
+  $('ask').hidden=false;$('ask').textContent='Who is hiding?';say(any('Someone is hiding near you.','Listen for the sparkles.'));
+  if(!e){const peep=()=>{if(walk==w&&w.s?.who==c&&!c.got){flash(w.s,'up',1500);later(peep,2600)}};peep()}};
+/* between friends: a few steps (or a short wait) to a new spot */
+const stroll=()=>{const w=walk;if(!w)return;w.s=null;spots=[];$('ar').innerHTML='';$('ask').hidden=false;$('ask').textContent='Walk to a new spot';say('Now walk to a new spot. Watch where you are going.');
+  const from=w.steps,t=Date.now(),wait=()=>{if(walk!=w)return;if(w.steps-from>=6||Date.now()-t>(w.steps>from?11000:6500))hideNear();else later(wait,300)};later(wait,3200)};
+const snap=async s=>{const w=walk,v=w.video,x=s.x,y=s.y,z=Math.max(150,190*s.size);w.s=null;try{const W=stage.clientWidth,H=stage.clientHeight,k=Math.min(2,960/Math.max(W,H)),c=document.createElement('canvas'),g=c.getContext('2d');c.width=W*k;c.height=H*k;
+  const q=Math.max(W/v.videoWidth,H/v.videoHeight);g.drawImage(v,(W-v.videoWidth*q)/2*k,(H-v.videoHeight*q)/2*k,v.videoWidth*q*k,v.videoHeight*q*k);
+  const i=await load('data:image/svg+xml,'+encodeURIComponent(beasts[s.who.b].svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"')));
+  g.drawImage(i,(Math.max(z/2,Math.min(W-z/2,x))-z/2)*k,(Math.max(z/2,Math.min(H-z/2,y))-z/2)*k,z*k,z*k);w.shots.push(c.toDataURL('image/jpeg',.86))}catch{}};
+$('wl').onclick=e=>{const b=e.target.closest('button');if(!b)return;wlvl=b.dataset.l;for(const x of $('wl').children)x.setAttribute('aria-pressed',x==b)};
+$('toWalk').onclick=()=>{chime();openWalk()};$('walkBack').onclick=()=>goHome();$('walkGo').onclick=beginWalk;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&walk){openWalk();$('wmsg').textContent='The camera was turned off while you were away.'}});
+
 /* ---- fairy maker ---- */
 let draft=null,slot=-1;
 const chance=()=>Object.fromEntries(Object.keys(kit).map(k=>[k,Math.random()*kit[k].length|0]));
@@ -565,6 +638,7 @@ $('drop').onclick=()=>{mine.splice(slot,1);saveMine();$('bookBtn').onclick()};
 $('toPhoto').firstChild.innerHTML=S(P('M70 46h60l12 22h34q14 0 14 14v84q0 14-14 14H24q-14 0-14-14V82q0-14 14-14h34z','#0f6d7c')+C(100,120,42,'#fff')+C(100,120,32,'#5fcfe0')+star(100,120,2,'#ffd23f')+E(160,88,10,7,'#ff4f8b'));
 $('toMaker').firstChild.innerHTML=draw({Skin:1,Hair:5,Dress:4,Wings:3,Crown:2,Style:2,Pattern:1,Shoes:1,Wand:1});
 
+$('toWalk').firstChild.innerHTML=S(P('M50 14h100q14 0 14 14v144q0 14-14 14H50q-14 0-14-14V28q0-14 14-14z','#0f6d7c')+P('M48 30h104v128H48z','#bfeaf0')+P('M48 128q52-22 104 0v30H48z','#7fca5b')+C(100,172,7,'#fffdf4')+`<g transform="translate(52 46) scale(.48)">${beasts[0].svg.replace(/<\/?svg[^>]*>/g,'')}</g>`);$('walk').querySelector('div').innerHTML=$('toWalk').firstChild.innerHTML;
 $('land').innerHTML=land;horn();paint();
 $('flies').innerHTML=[[12,30],[82,26],[50,48],[20,66],[88,62]].map(([x,y],i)=>`<div class="fly" style="left:${x}%;top:${y}%;animation-delay:-${i*1.300}s"></div>`).join('');
 $('hero').innerHTML=[4,0,5].map(i=>`<div>${beasts[i].svg}</div>`).join('');
